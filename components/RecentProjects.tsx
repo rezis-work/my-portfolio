@@ -6,7 +6,13 @@ import { PersonalProject, projects } from "@/data";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { FiArrowUpRight, FiExternalLink, FiInfo, FiStar, FiX } from "react-icons/fi";
 
-const CATEGORIES = ["All", "FinTech", "Entertainment", "Real-Time", "E-Commerce"] as const;
+const CATEGORIES = [
+  "All",
+  "FinTech",
+  "Entertainment",
+  "Food & Discovery",
+  "Creator Platform",
+] as const;
 
 const RecentProjects = () => {
   const [selectedCategory, setSelectedCategory] =
@@ -69,9 +75,11 @@ const RecentProjects = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-white/60"
         >
-          Independent apps I designed, engineered, and shipped end-to-end — featuring{" "}
-          <span className="text-emerald-300 font-medium">Financinio</span> and{" "}
-          <span className="text-amber-300 font-medium">CineBridge</span>.
+          Independent products I designed, engineered, and shipped end-to-end —{" "}
+          <span className="text-emerald-300 font-medium">Financinio</span>,{" "}
+          <span className="text-amber-300 font-medium">CineBridge</span>,{" "}
+          <span className="text-orange-300 font-medium">GeoRestaurants</span>, and{" "}
+          <span className="text-rose-300 font-medium">GeTube</span>.
         </motion.p>
 
         {/* Interactive Spring Filter Tabs */}

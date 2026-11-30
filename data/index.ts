@@ -26,7 +26,7 @@ export interface PersonalProject {
   subtitle: string;
   des: string;
   longDes: string;
-  category: "FinTech" | "Entertainment" | "E-Commerce" | "Real-Time";
+  category: "FinTech" | "Entertainment" | "Food & Discovery" | "Creator Platform";
   featured?: boolean;
   img: string;
   stack: string[];
@@ -227,73 +227,33 @@ export const projects: PersonalProject[] = [
   },
   {
     id: 3,
-    title: "Foom",
-    subtitle: "Real-Time Video Conferencing App",
-    des: "Simplify video conferencing with instant meeting rooms, scheduling, screen sharing, and crystal-clear real-time streams.",
+    title: "GeoRestaurants",
+    subtitle: "Georgia's Dining, Menus & Table Discovery Hub",
+    des: "Discover Georgian and international restaurants across Tbilisi — interactive menus, photos, recipes, reviews, category filters, and table booking in one place.",
     longDes:
-      "Full-stack video conferencing application powered by Stream Video SDK, Next.js, and TypeScript with secure authentication, personal meeting rooms, recording support, and real-time participant controls.",
-    category: "Real-Time",
-    img: "/portfolio-img-4.svg",
-    stack: ["Next.js", "TypeScript", "Stream SDK", "Tailwind CSS", "Clerk"],
-    link: "https://foom-app.vercel.app",
-    accentHex: "#6366F1",
-    year: "2024",
+      "Full-stack bilingual dining discovery platform built with Next.js and TypeScript for exploring Georgia's culinary scene. Features instant restaurant & dish search, 13+ venue category filters, digital menus, community feed, recipes, and multilingual navigation.",
+    category: "Food & Discovery",
+    featured: true,
+    img: "/projects/georestaurants.png",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "i18n (EN/KA)", "Full-Stack"],
+    link: "https://www.georestaurants.com/en",
+    accentHex: "#D97706",
+    year: "2026",
   },
   {
     id: 4,
-    title: "FaBank",
-    subtitle: "Multi-Account Online Banking Platform",
-    des: "Connect bank accounts, monitor live balances, execute peer-to-peer transfers, and analyze transaction history in one unified dashboard.",
+    title: "GeTube",
+    subtitle: "Georgian YouTube Creator Pulse & AI Community Hub",
+    des: "Live pulse of Georgian YouTube featuring a creator hype exchange, AI roast & meme studio, daily caption battles, hype/cringe polls, quizzes, and creator shop.",
     longDes:
-      "Modern FinTech banking interface engineered with Next.js and TypeScript featuring real-time balance overviews, categorized spending analytics, and streamlined fund transfers.",
-    category: "FinTech",
-    img: "/portfolio-img-1.svg",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Chart.js"],
-    link: "https://fabank.vercel.app",
-    accentHex: "#38BDF8",
-    year: "2024",
-  },
-  {
-    id: 5,
-    title: "Fasafe",
-    subtitle: "Smart Expense & Budget Controller",
-    des: "Take full control of personal budgets, recurring expenses, and financial targets with an intuitive, clean analytics UI.",
-    longDes:
-      "Expense tracking and budget management web application designed for rapid entry, visual category breakdowns, and clear monthly spending guardrails.",
-    category: "FinTech",
-    img: "/portfolio-img-3.svg",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    link: "https://fasafe.vercel.app",
-    accentHex: "#A855F7",
-    year: "2024",
-  },
-  {
-    id: 6,
-    title: "Famazona",
-    subtitle: "Full-Stack E-Commerce Storefront",
-    des: "End-to-end online clothing store with authentication, cart orchestration, order history, and PayPal checkout integration.",
-    longDes:
-      "Full-stack commerce application built across Node.js, React, and TypeScript with inventory browsing, persistent shopping carts, and integrated PayPal payment processing.",
-    category: "E-Commerce",
-    img: "/portfolio-img-2.svg",
-    stack: ["Node.js", "React", "TypeScript", "Next.js", "PayPal API"],
-    link: "https://famazona.onrender.com",
-    accentHex: "#EC4899",
-    year: "2024",
-  },
-  {
-    id: 7,
-    title: "Fizza",
-    subtitle: "Fast Online Pizza Ordering Experience",
-    des: "Streamlined, responsive pizza ordering storefront with live menu customization, instant cart calculation, and rapid checkout flow.",
-    longDes:
-      "Interactive food-ordering frontend focused on zero-friction UX, snappy animations, and clean cart state management.",
-    category: "E-Commerce",
-    img: "/protfolio-img-5.png",
-    stack: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
-    link: "https://fizza.vercel.app/",
-    accentHex: "#F97316",
-    year: "2024",
+      "Interactive dark-mode community hub engineered with SvelteKit and TypeScript for Georgian YouTube fans and creators. Includes a real-time creator hype ticker, gamified XP bounties, AI-assisted joke & caption tools, live creator polls, and bilingual KA/EN support.",
+    category: "Creator Platform",
+    featured: true,
+    img: "/projects/getube.png",
+    stack: ["SvelteKit", "TypeScript", "Tailwind CSS", "AI Studio", "Gamification"],
+    link: "https://getube.vercel.app/",
+    accentHex: "#F43F5E",
+    year: "2026",
   },
 ];
 
