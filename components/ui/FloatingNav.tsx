@@ -1,12 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
-import { FiCommand, FiSearch } from "react-icons/fi";
+import { FiBookOpen, FiCommand, FiSearch, FiUser } from "react-icons/fi";
 import { ReziLogo } from "./ReziLogo";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useLanguage } from "@/lib/i18n";
+import { useAuth } from "@/lib/auth-context";
 
 export const FloatingNav = ({
   className,
@@ -16,15 +18,23 @@ export const FloatingNav = ({
   onOpenCommand?: () => void;
 }) => {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const [active, setActive] = useState<string>("#about");
   const [scrolled, setScrolled] = useState(false);
+
+  const portalHref = !user
+    ? "/auth/login"
+    : user.role === "admin"
+    ? "/admin"
+    : user.role === "client"
+    ? "/portal/client"
+    : "/portal/student";
 
   const navLinks = [
     { name: t.nav.about, link: "#about" },
     { name: t.nav.enterprise, link: "#enterprise" },
     { name: t.nav.projects, link: "#projects" },
     { name: t.nav.map, link: "#map" },
-    { name: t.nav.testimonials, link: "#testimonials" },
     { name: t.nav.contact, link: "#contact" },
   ];
 
@@ -35,14 +45,7 @@ export const FloatingNav = ({
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    const sectionIds = [
-      "about",
-      "enterprise",
-      "projects",
-      "map",
-      "testimonials",
-      "contact",
-    ];
+    const sectionIds = ["about", "enterprise", "projects", "map", "contact"];
     const observers: IntersectionObserver[] = [];
 
     sectionIds.forEach((id) => {
@@ -81,17 +84,33 @@ export const FloatingNav = ({
       {/* Mobile Compact Header Bar (< md) */}
       <nav
         aria-label="Mobile top bar"
-        className="md:hidden pointer-events-auto w-full max-w-md flex items-center justify-between gap-2 rounded-2xl border px-3 py-2 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.6)]"
+        className="md:hidden pointer-events-auto w-full max-w-md flex items-center justify-between gap-1.5 rounded-2xl border px-2.5 py-2 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.6)]"
         style={{
           backgroundColor: "var(--nav-bg)",
           borderColor: "var(--nav-border)",
         }}
       >
         <a href="#" aria-label="Rezi Karanadze Home" className="shrink-0">
-          <ReziLogo size={28} showWordmark />
+          <ReziLogo size={26} showWordmark />
         </a>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
+          <Link
+            href="/blog"
+            aria-label="Knowledge Blog"
+            title="Knowledge Blog"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-violet-600 dark:text-violet-300"
+          >
+            <FiBookOpen className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            href={portalHref}
+            aria-label="Client / Student Portal"
+            title="Portal"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-cyan-600 dark:text-cyan-300"
+          >
+            <FiUser className="h-3.5 w-3.5" />
+          </Link>
           <LanguageSwitcher layoutPrefix="mobile-lang" compact />
           <ThemeToggle />
           <button
@@ -138,7 +157,7 @@ export const FloatingNav = ({
                 href={item.link}
                 onClick={() => setActive(item.link)}
                 className={cn(
-                  "relative rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 whitespace-nowrap",
+                  "relative rounded-full px-2.5 lg:px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 whitespace-nowrap",
                   isActive
                     ? "text-violet-800 dark:text-white"
                     : "text-slate-600 dark:text-white/60 hover:text-slate-950 dark:hover:text-white"
@@ -155,11 +174,26 @@ export const FloatingNav = ({
               </a>
             );
           })}
+
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 lg:px-3 py-1.5 text-[13px] font-medium text-violet-700 dark:text-violet-300 hover:bg-violet-500/10 transition-colors whitespace-nowrap"
+          >
+            <FiBookOpen className="h-3.5 w-3.5" />
+            Blog
+          </Link>
         </div>
 
         <div className="h-4 w-px bg-slate-300 dark:bg-white/10 mx-1" />
 
         <div className="flex items-center gap-1.5">
+          <Link
+            href={portalHref}
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:opacity-95 transition-opacity whitespace-nowrap"
+          >
+            <FiUser className="h-3 w-3" />
+            <span>{user ? user.name.split(" ")[0] : "Portal"}</span>
+          </Link>
           <LanguageSwitcher layoutPrefix="desktop-lang" />
           <ThemeToggle />
           <button

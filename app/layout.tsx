@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import { ThemeProvider } from "./provider";
 import { LanguageProvider } from "@/lib/i18n";
+import { AuthProvider } from "@/lib/auth-context";
 
 const SITE_URL = "https://rezis-portfolio-rezis-work.vercel.app";
 
@@ -189,7 +190,9 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <LanguageProvider>{children}</LanguageProvider>
+          <LanguageProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

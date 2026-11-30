@@ -56,6 +56,50 @@ export const CommandPalette: React.FC<{
 
     return [
       {
+        id: "open-blog",
+        label: "Open Knowledge Blog (/blog)",
+        group: t.command.groups.quick,
+        hint: "Blog",
+        icon: <FiTerminal className="text-violet-500 dark:text-violet-300" />,
+        run: () => {
+          onClose();
+          window.location.href = "/blog";
+        },
+      },
+      {
+        id: "open-client-portal",
+        label: "Open Client Project Portal (/portal/client)",
+        group: t.command.groups.quick,
+        hint: "Client",
+        icon: <FiLayers className="text-cyan-500 dark:text-cyan-300" />,
+        run: () => {
+          onClose();
+          window.location.href = "/portal/client";
+        },
+      },
+      {
+        id: "open-student-portal",
+        label: "Open Student Academy Hub (/portal/student)",
+        group: t.command.groups.quick,
+        hint: "Student",
+        icon: <FiGlobe className="text-emerald-500 dark:text-emerald-300" />,
+        run: () => {
+          onClose();
+          window.location.href = "/portal/student";
+        },
+      },
+      {
+        id: "open-admin-studio",
+        label: "Open Admin Studio (/admin)",
+        group: t.command.groups.quick,
+        hint: "Admin",
+        icon: <FiArrowUpRight className="text-amber-500" />,
+        run: () => {
+          onClose();
+          window.location.href = "/admin";
+        },
+      },
+      {
         id: "copy-email",
         label: copied
           ? t.command.emailCopied
