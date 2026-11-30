@@ -51,6 +51,15 @@ const GlobalImpactMap: React.FC = () => {
     []
   );
 
+  const enterpriseCount = useMemo(
+    () => mapProjectNodes.filter((n) => n.kind === "Enterprise").length,
+    []
+  );
+  const personalCount = useMemo(
+    () => mapProjectNodes.filter((n) => n.kind === "Personal").length,
+    []
+  );
+
   const visibleNodes = useMemo(() => {
     if (filter === "All") return mapProjectNodes;
     return mapProjectNodes.filter((n) => n.kind === filter);
@@ -129,8 +138,8 @@ const GlobalImpactMap: React.FC = () => {
             {(
               [
                 { id: "All", label: `${t.map.allNodes} (${mapProjectNodes.length})` },
-                { id: "Enterprise", label: `${t.map.enterprise} (4)` },
-                { id: "Personal", label: `${t.map.personal} (5)` },
+                { id: "Enterprise", label: `${t.map.enterprise} (${enterpriseCount})` },
+                { id: "Personal", label: `${t.map.personal} (${personalCount})` },
               ] as const
             ).map((tab) => {
               const active = filter === tab.id;

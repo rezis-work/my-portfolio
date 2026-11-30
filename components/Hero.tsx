@@ -186,6 +186,8 @@ const Hero: React.FC<{ onOpenCommand?: () => void }> = ({ onOpenCommand }) => {
               { name: "PHILIPS", dot: "#00A8E8", href: "#enterprise" },
               { name: "TORY BURCH", dot: "#D4AF37", href: "#enterprise" },
               { name: "MYFREECARVALUE", dot: "#14B8A6", href: "#enterprise" },
+              { name: "SCAFFOLD AI", dot: "#F43F5E", href: "#enterprise" },
+              { name: "TIMEWARP", dot: "#FACC15", href: "#enterprise" },
             ].map((brand) => (
               <a
                 key={brand.name}

@@ -299,6 +299,32 @@ export const translations: Record<Locale, Dictionary> = {
             "Owned full-stack delivery from TypeScript UI & lead funnels to backend valuation integrations",
           ],
         },
+        scaffoldworks: {
+          role: "Senior Full-Stack Engineer",
+          domain: "Personalized AI Partner Platform",
+          badge: "AI Platform · London",
+          tagline: "AI partner that learns how you think — your angles, instincts & judgment",
+          description:
+            "Engineered core web platform experiences, interactive Blueprint Engine onboarding flows, and scalable full-stack product infrastructure for SCAFFOLD.",
+          highlights: [
+            "Built fluid interactive AI interviewing & Blueprint Engine web interfaces for personalized cognitive profiling",
+            "Shipped subscription onboarding, member portal architecture, and responsive editorial landing experiences",
+            "Engineered clean TypeScript full-stack workflows balancing AI streaming latency with crisp UI craft",
+          ],
+        },
+        timewarp: {
+          role: "Full-Stack Software Engineer",
+          domain: "Music Community & Live Concert Memorabilia",
+          badge: "Music & Community",
+          tagline: "Where the encore never ends — relive shows, connect with fans & collect",
+          description:
+            "Built interactive community, concert-memory, and collector platform features for TimeWarp — connecting live music fans around iconic venues, Spotify artist imports, and rare memorabilia.",
+          highlights: [
+            "Engineered multi-provider authentication & Spotify artist import flows for instant fan onboarding",
+            "Crafted tactile concert ticket stubs, venue showcase cards, and community attendance feeds",
+            "Delivered scalable TypeScript frontend and backend social/collection data models",
+          ],
+        },
       },
     },
     projects: {
@@ -391,6 +417,16 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack / Frontend Engineer",
           summary:
             "Multi-market enterprise health technology & consumer storefront architecture serving dozens of global locales.",
+        },
+        scaffoldworks: {
+          role: "Senior Full-Stack Engineer",
+          summary:
+            "Personalized AI partner & Blueprint Engine platform built in London that learns how you think and amplifies creative judgment.",
+        },
+        timewarp: {
+          role: "Full-Stack Software Engineer",
+          summary:
+            "Live concert memories, Spotify artist sync, venue check-ins, and rare memorabilia platform connecting music fans worldwide.",
         },
         cinebridge: {
           role: "Creator & Full-Stack",
@@ -618,6 +654,32 @@ export const translations: Record<Locale, Dictionary> = {
             "სრულად ვფლობდი Full-Stack მიწოდებას TypeScript UI-დან ბექენდ ინტეგრაციებამდე",
           ],
         },
+        scaffoldworks: {
+          role: "Senior Full-Stack Engineer",
+          domain: "პერსონალიზებული AI პარტნიორის პლატფორმა",
+          badge: "AI პლატფორმა · ლონდონი",
+          tagline: "AI პარტნიორი, რომელიც სწავლობს შენს აზროვნებას, ინსტინქტებსა და ხედვას",
+          description:
+            "შევქმენი SCAFFOLD-ის ძირითადი ვებ პლატფორმა, Blueprint Engine-ის ინტერაქტიული ნაკადები და მასშტაბირებადი Full-Stack ინფრასტრუქტურა.",
+          highlights: [
+            "ავაგე AI ინტერვიუირებისა და Blueprint Engine-ის სწრაფი ინტერაქტიული ვებ ინტერფეისები",
+            "გავუშვი გამოწერების სისტემა, მომხმარებლის პორტალი და ედიტორიალ ლენდინგი",
+            "შევქმენი სუფთა TypeScript Full-Stack ნაკადები დაბალი ლატენტურობით",
+          ],
+        },
+        timewarp: {
+          role: "Full-Stack Software Engineer",
+          domain: "მუსიკალური კომუნა და კონცერტების კოლექცია",
+          badge: "მუსიკა და კომუნა",
+          tagline: "სადაც ბისი არასდროს მთავრდება — გაიხსენე კონცერტები და შეაგროვე მოგონებები",
+          description:
+            "შევქმენი ინტერაქტიული კონცერტის მოგონებების, ვენიუებისა და მემორაბილიის პლატფორმის ფუნქციონალი TimeWarp-ისთვის Spotify ინტეგრაციით.",
+          highlights: [
+            "ავაგე მრავალპროვაიდერიანი ავტორიზაცია და Spotify არტისტების მყისიერი იმპორტი",
+            "შევქმენი კონცერტის ბილეთების, ვენიუების ბარათებისა და ფანების კომუნის ნაკადები",
+            "განვახორციელე მასშტაბირებადი TypeScript Frontend და Backend სოციალური მოდელები",
+          ],
+        },
       },
     },
     projects: {
@@ -710,6 +772,16 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack / Frontend Engineer",
           summary:
             "მულტი-რეგიონული ჯანმრთელობის ტექნოლოგიების პლატფორმა ათობით საერთაშორისო ბაზრისთვის.",
+        },
+        scaffoldworks: {
+          role: "Senior Full-Stack Engineer",
+          summary:
+            "ლონდონში შექმნილი პერსონალიზებული AI პარტნიორი და Blueprint Engine პლატფორმა.",
+        },
+        timewarp: {
+          role: "Full-Stack Software Engineer",
+          summary:
+            "კონცერტის მოგონებების, Spotify სინქრონიზაციისა და იშვიათი მემორაბილიის მუსიკალური პლატფორმა.",
         },
         cinebridge: {
           role: "შემქმნელი & Full-Stack",
@@ -937,6 +1009,32 @@ export const translations: Record<Locale, Dictionary> = {
             "Propiedad full-stack desde la interfaz en TypeScript hasta integraciones backend de valuación",
           ],
         },
+        scaffoldworks: {
+          role: "Senior Full-Stack Engineer",
+          domain: "Plataforma de Compañero IA Personalizado",
+          badge: "Plataforma IA · Londres",
+          tagline: "Un compañero IA que aprende cómo piensas — tus ángulos, instintos y criterio",
+          description:
+            "Construí experiencias web clave, flujos interactivos de Blueprint Engine e infraestructura full-stack escalable para SCAFFOLD.",
+          highlights: [
+            "Desarrollé interfaces interactivas de entrevistas IA y Blueprint Engine de perfil cognitivo",
+            "Lancé suscripciones, arquitectura del portal de miembros y páginas editoriales responsivas",
+            "Ingeniería full-stack en TypeScript optimizando streaming IA y fluidez visual",
+          ],
+        },
+        timewarp: {
+          role: "Full-Stack Software Engineer",
+          domain: "Comunidad Musical y Memorabilia de Conciertos",
+          badge: "Música y Comunidad",
+          tagline: "Donde el bis nunca termina — revive conciertos, conecta con fans y colecciona",
+          description:
+            "Desarrollé funcionalidades comunitarias, recuerdos de conciertos y colección de memorabilia para TimeWarp con importación de Spotify.",
+          highlights: [
+            "Construí autenticación multiproveedor e importación instantánea de artistas desde Spotify",
+            "Diseñé boletos digitales interactivos, tarjetas de recintos y feeds de asistencia de fans",
+            "Entregué modelos sociales y de colecciones escalables en TypeScript full-stack",
+          ],
+        },
       },
     },
     projects: {
@@ -1029,6 +1127,16 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack / Frontend Engineer",
           summary:
             "Arquitectura web multimercado de tecnología médica y consumo para decenas de países.",
+        },
+        scaffoldworks: {
+          role: "Senior Full-Stack Engineer",
+          summary:
+            "Plataforma londinense de compañero IA personalizado y Blueprint Engine que amplifica tu criterio creativo.",
+        },
+        timewarp: {
+          role: "Full-Stack Software Engineer",
+          summary:
+            "Comunidad musical para revivir conciertos, sincronizar artistas de Spotify y coleccionar memorabilia única.",
         },
         cinebridge: {
           role: "Creador y Full-Stack",
