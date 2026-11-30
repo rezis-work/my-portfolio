@@ -1,30 +1,40 @@
+"use client";
 import React from "react";
+import { motion } from "framer-motion";
 import { InfiniteMovingCards } from "./ui/InfiniteMovingCards";
-import { companies, testimonials } from "@/data";
+import { testimonials } from "@/data";
 
 const Clients = () => {
   return (
-    <div className=" py-20" id="testimonials">
-      <h1 className="heading">
-        Kind words from <span className="text-purple"> satisfied clients</span>
-      </h1>
-      <div className="flex flex-col items-center max-lg:mt-10">
+    <section id="testimonials" className="relative py-24 scroll-mt-24">
+      <div className="mb-14 text-center">
+        <motion.span
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="inline-block font-mono text-xs uppercase tracking-[0.25em] text-emerald-300/90 mb-3"
+        >
+          06 / Voices &amp; Endorsements
+        </motion.span>
+        <motion.h2
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="heading"
+        >
+          Trusted by <span className="gradient-text">Teams &amp; Founders</span>
+        </motion.h2>
+      </div>
+
+      <div className="flex flex-col items-center">
         <InfiniteMovingCards
           items={testimonials}
-          direction="right"
+          direction="left"
           speed="slow"
         />
-
-        <div className=" flex flex-wrap items-center justify-center gap-4 md:gap-16 max-lg:mt-10">
-          {companies.map(({ id, img, name, nameImg }) => (
-            <div key={id} className=" flex md:max-w-60 max-w-32 gap-2">
-              <img src={img} alt={name} className=" md:w-10 w-5" />
-              <img src={nameImg} alt={name} className=" md:w-24 w-20" />
-            </div>
-          ))}
-        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

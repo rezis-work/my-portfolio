@@ -2,20 +2,16 @@
 
 import { cn } from "@/utils/cn";
 import React, { useEffect, useState } from "react";
+import { TestimonialItem } from "@/data";
 
 export const InfiniteMovingCards = ({
   items,
   direction = "left",
-  speed = "fast",
+  speed = "slow",
   pauseOnHover = true,
   className,
 }: {
-  items: {
-    quote: string;
-    name: string;
-    title: string;
-    img: string;
-  }[];
+  items: TestimonialItem[];
   direction?: "left" | "right";
   speed?: "fast" | "normal" | "slow";
   pauseOnHover?: boolean;
@@ -23,105 +19,87 @@ export const InfiniteMovingCards = ({
 }) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const scrollerRef = React.useRef<HTMLUListElement>(null);
+  const [start, setStart] = useState(false);
 
   useEffect(() => {
-    addAnimation();
-  }, []);
-  const [start, setStart] = useState(false);
-  function addAnimation() {
-    if (containerRef.current && scrollerRef.current) {
-      const scrollerContent = Array.from(scrollerRef.current.children);
-
-      scrollerContent.forEach((item) => {
-        const duplicatedItem = item.cloneNode(true);
-        if (scrollerRef.current) {
-          scrollerRef.current.appendChild(duplicatedItem);
-        }
-      });
-
-      getDirection();
-      getSpeed();
+    if (!containerRef.current || !scrollerRef.current) return;
+    if (scrollerRef.current.dataset.cloned === "true") {
       setStart(true);
+      return;
     }
-  }
-  const getDirection = () => {
-    if (containerRef.current) {
-      if (direction === "left") {
-        containerRef.current.style.setProperty(
-          "--animation-direction",
-          "forwards"
-        );
-      } else {
-        containerRef.current.style.setProperty(
-          "--animation-direction",
-          "reverse"
-        );
-      }
-    }
-  };
-  const getSpeed = () => {
-    if (containerRef.current) {
-      if (speed === "fast") {
-        containerRef.current.style.setProperty("--animation-duration", "20s");
-      } else if (speed === "normal") {
-        containerRef.current.style.setProperty("--animation-duration", "40s");
-      } else {
-        containerRef.current.style.setProperty("--animation-duration", "80s");
-      }
-    }
-  };
+
+    const scrollerContent = Array.from(scrollerRef.current.children);
+    scrollerContent.forEach((item) => {
+      const duplicatedItem = item.cloneNode(true);
+      scrollerRef.current?.appendChild(duplicatedItem);
+    });
+    scrollerRef.current.dataset.cloned = "true";
+
+    containerRef.current.style.setProperty(
+      "--animation-direction",
+      direction === "left" ? "forwards" : "reverse"
+    );
+    const duration =
+      speed === "fast" ? "25s" : speed === "normal" ? "45s" : "65s";
+    containerRef.current.style.setProperty("--animation-duration", duration);
+
+    setStart(true);
+  }, [direction, speed]);
+
   return (
     <div
       ref={containerRef}
       className={cn(
-        "scroller relative z-20  w-screen overflow-hidden  [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]",
+        "scroller relative z-20 w-full max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]",
         className
       )}
     >
       <ul
         ref={scrollerRef}
         className={cn(
-          " flex min-w-full shrink-0 gap-16 py-4 w-max flex-nowrap",
-          start && "animate-scroll ",
+          "flex min-w-full shrink-0 gap-6 py-4 w-max flex-nowrap",
+          start && "animate-scroll",
           pauseOnHover && "hover:[animation-play-state:paused]"
         )}
       >
         {items.map((item, idx) => (
           <li
-            className="w-[90vw] max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-slate-800 p-5 md:p-16 md:w-[60vw]"
-            style={{
-              background: "rgb(4,7,29)",
-              backgroundColor:
-                "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
-            }}
-            key={idx}
+            key={`${item.name}-${idx}`}
+            className="w-[85vw] sm:w-[460px] md:w-[520px] relative rounded-3xl border border-white/[0.09] flex-shrink-0 p-7 sm:p-9 glass-panel transition-all duration-300 hover:border-violet-400/35 hover:shadow-[0_0_40px_rgba(139,92,246,0.12)]"
           >
-            <blockquote>
-              <div
-                aria-hidden="true"
-                className="user-select-none -z-1 pointer-events-none absolute -left-0.5 -top-0.5 h-[calc(100%_+_4px)] w-[calc(100%_+_4px)]"
-              ></div>
-              <span className=" relative z-20 text-sm md:text-lg leading-[1.6] text-white font-normal">
-                {item.quote}
-              </span>
-              <div className="relative z-20 mt-6 flex flex-row items-center">
-                <span className="flex flex-col gap-1">
-                  <div className=" me-3">
-                    <img
-                      src={item.img}
-                      alt="Profile"
-                      className=" w-9 rounded-full bg-purple"
-                    />
-                  </div>
-                  <div>
-                    <span className=" text-xl leading-[1.6] text-white font-bold">
-                      {item.name}
-                    </span>
-                    <span className=" text-sm leading-[1.6] text-white-200 font-normal">
-                      {item.title}
-                    </span>
-                  </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/40 to-transparent"
+            />
+            <blockquote className="flex h-full flex-col justify-between gap-6">
+              <div className="relative">
+                <span
+                  aria-hidden="true"
+                  className="font-display text-5xl leading-none text-violet-400/30 select-none block -mb-3"
+                >
+                  &ldquo;
                 </span>
+                <p className="relative z-10 text-sm sm:text-base leading-relaxed text-white/85 font-normal">
+                  {item.quote}
+                </p>
+              </div>
+
+              <div className="relative z-10 flex items-center gap-3.5 pt-4 border-t border-white/[0.07]">
+                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-violet-400/30 bg-violet-500/15 p-0.5">
+                  <img
+                    src={item.img}
+                    alt={item.name}
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm sm:text-base font-display font-semibold text-white truncate">
+                    {item.name}
+                  </p>
+                  <p className="text-xs font-mono text-white/55 truncate">
+                    {item.title}
+                  </p>
+                </div>
               </div>
             </blockquote>
           </li>
