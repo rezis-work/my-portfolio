@@ -11,13 +11,13 @@ import {
 import {
   FiArrowUpRight,
   FiCheck,
-  FiCommand,
   FiCopy,
   FiHash,
   FiLayers,
   FiSearch,
   FiTerminal,
 } from "react-icons/fi";
+import { ReziLogo } from "./ReziLogo";
 
 interface CommandAction {
   id: string;
@@ -228,8 +228,8 @@ export const CommandPalette: React.FC<{
             </div>
 
             <div className="flex items-center justify-between border-t border-white/10 px-4 py-2.5 text-[11px] font-mono text-white/40">
-              <span className="flex items-center gap-1.5">
-                <FiCommand className="h-3 w-3 text-violet-300" />
+              <span className="flex items-center gap-2">
+                <ReziLogo size={18} showWordmark={false} />
                 Rezi&apos;s Command Center
               </span>
               <span>↑↓ Navigate · ↵ Select</span>

@@ -24,7 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Rezi Karanadze — Senior Full-Stack Software Engineer",
   description:
-    "Software Engineer with 7+ years of experience building scalable backend & frontend systems in TypeScript, Rust, and modern web frameworks. Contributed to Headspace, Philips, and Tory Burch.",
+    "Software Engineer with 7+ years of experience building scalable backend & frontend systems in TypeScript, Rust, and modern web frameworks. Contributed to Headspace, Philips, Tory Burch, and MyFreeCarValue.",
+  icons: {
+    icon: [{ url: "/rezi-logo.svg", type: "image/svg+xml" }],
+    shortcut: "/rezi-logo.svg",
+  },
   keywords: [
     "Rezi Karanadze",
     "Software Engineer",

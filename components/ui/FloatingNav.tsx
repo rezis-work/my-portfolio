@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
 import { NavItem } from "@/data";
 import { FiCommand } from "react-icons/fi";
+import { ReziLogo } from "./ReziLogo";
 
 export const FloatingNav = ({
   navItems,
@@ -71,16 +72,14 @@ export const FloatingNav = ({
       >
         <a
           href="#"
-          className="hidden md:flex items-center gap-2 pl-2 pr-3 text-xs font-mono font-semibold tracking-wider text-white/90 hover:text-white transition-colors"
+          aria-label="Rezi Karanadze Home"
+          className="flex items-center pl-1 pr-2 md:pr-2.5"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-          </span>
-          REZI
+          <ReziLogo size={28} showWordmark={false} className="md:hidden" />
+          <ReziLogo size={28} showWordmark className="hidden md:inline-flex" />
         </a>
 
-        <div className="hidden md:block h-4 w-px bg-white/10 mr-1" />
+        <div className="h-4 w-px bg-white/10 mr-1" />
 
         <div className="flex items-center gap-0.5 sm:gap-1">
           {navItems.map((item) => {

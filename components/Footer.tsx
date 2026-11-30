@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { CONTACT_EMAIL, socialMedia } from "@/data";
 import { MagneticButton } from "./ui/MagneticButton";
+import { ReziLogo } from "./ui/ReziLogo";
 import { FiArrowUpRight, FiCheck, FiCopy, FiMail } from "react-icons/fi";
 
 const Footer = () => {
@@ -82,13 +83,18 @@ const Footer = () => {
 
       {/* Bottom colophon & social dock */}
       <div className="relative z-10 mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/[0.08] pt-8">
-        <div className="text-center sm:text-left">
-          <p className="text-sm text-white/75 font-medium">
-            &copy; {new Date().getFullYear()} Rezi Karanadze. All rights reserved.
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-white/40">
-            Crafted with Next.js · TypeScript · Framer Motion · Press ⌘K anywhere
-          </p>
+        <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <a href="#" aria-label="Back to top">
+            <ReziLogo size={36} showWordmark={false} />
+          </a>
+          <div>
+            <p className="text-sm text-white/75 font-medium">
+              &copy; {new Date().getFullYear()} Rezi Karanadze. All rights reserved.
+            </p>
+            <p className="mt-0.5 font-mono text-[11px] text-white/40">
+              Crafted with Next.js · TypeScript · Framer Motion · Press ⌘K anywhere
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
