@@ -2,30 +2,47 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
-import { NavItem } from "@/data";
-import { FiCommand } from "react-icons/fi";
+import { FiCommand, FiSearch } from "react-icons/fi";
 import { ReziLogo } from "./ReziLogo";
+import { ThemeToggle } from "./ThemeToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useLanguage } from "@/lib/i18n";
 
 export const FloatingNav = ({
-  navItems,
   className,
   onOpenCommand,
 }: {
-  navItems: NavItem[];
   className?: string;
   onOpenCommand?: () => void;
 }) => {
+  const { t } = useLanguage();
   const [active, setActive] = useState<string>("#about");
   const [scrolled, setScrolled] = useState(false);
 
+  const navLinks = [
+    { name: t.nav.about, link: "#about" },
+    { name: t.nav.enterprise, link: "#enterprise" },
+    { name: t.nav.projects, link: "#projects" },
+    { name: t.nav.map, link: "#map" },
+    { name: t.nav.testimonials, link: "#testimonials" },
+    { name: t.nav.contact, link: "#contact" },
+  ];
+
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 36);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    const sectionIds = navItems.map((n) => n.link.replace("#", ""));
+    const sectionIds = [
+      "about",
+      "enterprise",
+      "projects",
+      "map",
+      "testimonials",
+      "contact",
+    ];
     const observers: IntersectionObserver[] = [];
 
     sectionIds.forEach((id) => {
@@ -49,40 +66,71 @@ export const FloatingNav = ({
       window.removeEventListener("scroll", onScroll);
       observers.forEach((o) => o.disconnect());
     };
-  }, [navItems]);
+  }, []);
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -70, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "fixed top-5 inset-x-0 z-[5000] flex justify-center px-3 pointer-events-none",
+        "fixed top-3 sm:top-5 inset-x-0 z-[5000] flex justify-center px-3 pointer-events-none",
         className
       )}
     >
+      {/* Mobile Compact Header Bar (< md) */}
+      <nav
+        aria-label="Mobile top bar"
+        className="md:hidden pointer-events-auto w-full max-w-md flex items-center justify-between gap-2 rounded-2xl border px-3 py-2 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.6)]"
+        style={{
+          backgroundColor: "var(--nav-bg)",
+          borderColor: "var(--nav-border)",
+        }}
+      >
+        <a href="#" aria-label="Rezi Karanadze Home" className="shrink-0">
+          <ReziLogo size={28} showWordmark />
+        </a>
+
+        <div className="flex items-center gap-1.5">
+          <LanguageSwitcher layoutPrefix="mobile-lang" compact />
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            aria-label="Open command search"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-slate-700 dark:text-white/80 hover:border-violet-500/50 transition-colors"
+          >
+            <FiSearch className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </nav>
+
+      {/* Desktop Floating Glass Dock (>= md) */}
       <nav
         aria-label="Primary navigation"
         className={cn(
-          "pointer-events-auto flex items-center gap-1 sm:gap-1.5 rounded-full border px-2.5 sm:px-3 py-2 transition-all duration-500",
+          "hidden md:flex pointer-events-auto items-center gap-1.5 rounded-full border px-3 py-2 backdrop-blur-xl transition-shadow duration-300",
           scrolled
-            ? "border-white/[0.14] bg-obsidian-100/85 shadow-[0_12px_40px_rgba(0,0,0,0.65),0_0_25px_rgba(139,92,246,0.12)] backdrop-blur-2xl"
-            : "border-white/[0.08] bg-obsidian-100/60 backdrop-blur-xl"
+            ? "shadow-[0_12px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.65),0_0_25px_rgba(139,92,246,0.12)]"
+            : "shadow-sm"
         )}
+        style={{
+          backgroundColor: "var(--nav-bg)",
+          borderColor: "var(--nav-border)",
+        }}
       >
         <a
           href="#"
           aria-label="Rezi Karanadze Home"
-          className="flex items-center pl-1 pr-2 md:pr-2.5"
+          className="flex items-center pl-1 pr-2"
         >
-          <ReziLogo size={28} showWordmark={false} className="md:hidden" />
-          <ReziLogo size={28} showWordmark className="hidden md:inline-flex" />
+          <ReziLogo size={28} showWordmark />
         </a>
 
-        <div className="h-4 w-px bg-white/10 mr-1" />
+        <div className="h-4 w-px bg-slate-300 dark:bg-white/10 mr-0.5" />
 
-        <div className="flex items-center gap-0.5 sm:gap-1">
-          {navItems.map((item) => {
+        <div className="relative z-0 isolate flex items-center gap-0.5">
+          {navLinks.map((item) => {
             const isActive = active === item.link;
             return (
               <a
@@ -90,15 +138,17 @@ export const FloatingNav = ({
                 href={item.link}
                 onClick={() => setActive(item.link)}
                 className={cn(
-                  "relative rounded-full px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-[13px] font-medium transition-colors duration-200",
-                  isActive ? "text-white" : "text-white/60 hover:text-white"
+                  "relative rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 whitespace-nowrap",
+                  isActive
+                    ? "text-violet-800 dark:text-white"
+                    : "text-slate-600 dark:text-white/60 hover:text-slate-950 dark:hover:text-white"
                 )}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet-500/30 via-fuchsia-500/20 to-cyan-500/25 border border-white/15 shadow-[0_0_16px_rgba(139,92,246,0.28)]"
+                    className="absolute inset-0 -z-10 rounded-full bg-violet-500/15 dark:bg-gradient-to-r dark:from-violet-500/30 dark:via-fuchsia-500/20 dark:to-cyan-500/25 border border-violet-500/25 dark:border-white/15"
                   />
                 )}
                 {item.name}
@@ -107,17 +157,21 @@ export const FloatingNav = ({
           })}
         </div>
 
-        <div className="hidden sm:block h-4 w-px bg-white/10 mx-1" />
+        <div className="h-4 w-px bg-slate-300 dark:bg-white/10 mx-1" />
 
-        <button
-          type="button"
-          onClick={onOpenCommand}
-          aria-label="Open command palette"
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-mono text-white/75 hover:border-violet-400/50 hover:bg-violet-500/15 hover:text-white transition-all"
-        >
-          <FiCommand className="h-3 w-3 text-violet-300" />
-          <span>K</span>
-        </button>
+        <div className="flex items-center gap-1.5">
+          <LanguageSwitcher layoutPrefix="desktop-lang" />
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            aria-label="Open command palette"
+            className="inline-flex items-center gap-1 rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-mono text-slate-700 dark:text-white/75 hover:border-violet-500/50 hover:bg-violet-500/10 hover:text-slate-950 dark:hover:text-white transition-all"
+          >
+            <FiCommand className="h-3 w-3 text-violet-600 dark:text-violet-300" />
+            <span>K</span>
+          </button>
+        </div>
       </nav>
     </motion.header>
   );

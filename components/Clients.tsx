@@ -1,30 +1,24 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
 import { InfiniteMovingCards } from "./ui/InfiniteMovingCards";
 import { testimonials } from "@/data";
+import { useLanguage } from "@/lib/i18n";
 
 const Clients = () => {
+  const { t } = useLanguage();
+
   return (
-    <section id="testimonials" className="relative py-24 scroll-mt-24">
-      <div className="mb-14 text-center">
-        <motion.span
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-block font-mono text-xs uppercase tracking-[0.25em] text-emerald-300/90 mb-3"
-        >
-          06 / Voices &amp; Endorsements
-        </motion.span>
-        <motion.h2
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="heading"
-        >
-          Trusted by <span className="gradient-text">Teams &amp; Founders</span>
-        </motion.h2>
+    <section id="testimonials" className="relative py-20 sm:py-24 scroll-mt-24">
+      <div className="mb-12 text-center">
+        <span className="inline-block font-mono text-xs uppercase tracking-[0.25em] text-emerald-600 dark:text-emerald-300/90 mb-3">
+          {t.testimonials.eyebrow}
+        </span>
+        <h2 className="heading">
+          {t.testimonials.headingStart}{" "}
+          <span className="gradient-text">
+            {t.testimonials.headingHighlight}
+          </span>
+        </h2>
       </div>
 
       <div className="flex flex-col items-center">

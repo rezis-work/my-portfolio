@@ -10,8 +10,9 @@ import Hero from "@/components/Hero";
 import RecentProjects from "@/components/RecentProjects";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { FloatingNav } from "@/components/ui/FloatingNav";
+import { MobileBottomNav } from "@/components/ui/MobileBottomNav";
+import { PWAExperience } from "@/components/ui/PWAExperience";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { navItems } from "@/data";
 
 export const PortfolioShell: React.FC = () => {
   const [commandOpen, setCommandOpen] = useState(false);
@@ -28,21 +29,18 @@ export const PortfolioShell: React.FC = () => {
   }, []);
 
   return (
-    <main className="relative bg-obsidian text-white flex flex-col items-center overflow-x-clip">
-      {/* Subtle film noise grain overlay */}
-      <div
-        aria-hidden="true"
-        className="noise-overlay pointer-events-none fixed inset-0 z-[50] opacity-[0.025]"
-      />
-
-      {/* Scroll laser beam & cursor spotlight aura */}
+    <main className="relative min-h-screen flex flex-col items-center overflow-x-clip pb-20 md:pb-0 transition-colors duration-300">
+      {/* Lightweight GPU-accelerated scroll beam */}
       <ScrollProgress />
 
-      {/* Persistent floating dock */}
-      <FloatingNav
-        navItems={navItems}
-        onOpenCommand={() => setCommandOpen(true)}
-      />
+      {/* Responsive Desktop Floating Dock & Mobile Top Bar */}
+      <FloatingNav onOpenCommand={() => setCommandOpen(true)} />
+
+      {/* Native-App Feeling Mobile Bottom Navigation */}
+      <MobileBottomNav />
+
+      {/* PWA Service Worker, Standalone Splash & Install Banner */}
+      <PWAExperience />
 
       {/* Raycast-style ⌘K Command Palette */}
       <CommandPalette
@@ -54,7 +52,7 @@ export const PortfolioShell: React.FC = () => {
       <Hero onOpenCommand={() => setCommandOpen(true)} />
 
       {/* Main Content Container */}
-      <div className="relative z-10 w-full max-w-7xl px-5 sm:px-10">
+      <div className="relative z-10 w-full max-w-7xl px-4 sm:px-8 lg:px-10">
         <Grid />
         <EnterpriseWork />
         <RecentProjects />

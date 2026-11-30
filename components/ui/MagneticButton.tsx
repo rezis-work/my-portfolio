@@ -60,7 +60,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
         <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#A855F7_0%,#06B6D4_35%,#10B981_65%,#A855F7_100%)]" />
         <span
           className={cn(
-            "relative inline-flex h-full w-full items-center justify-center gap-2.5 rounded-full bg-obsidian px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-2xl transition-all duration-300 group-hover:bg-obsidian-100/90",
+            "relative inline-flex h-full w-full items-center justify-center gap-2.5 rounded-full bg-slate-950 dark:bg-obsidian px-6 sm:px-7 py-3 sm:py-3.5 text-sm font-semibold text-white transition-all duration-300 group-hover:bg-slate-900 dark:group-hover:bg-obsidian-100",
             innerClassName
           )}
         >
@@ -71,7 +71,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
     ) : variant === "secondary" ? (
       <span
         className={cn(
-          "group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-white/90 backdrop-blur-xl transition-all duration-300 hover:border-white/30 hover:bg-white/[0.09] hover:text-white active:scale-95",
+          "group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border border-slate-300 dark:border-white/15 bg-white/90 dark:bg-white/[0.04] px-5 sm:px-6 py-3 sm:py-3.5 text-sm font-medium text-slate-800 dark:text-white/90 transition-all duration-300 hover:border-violet-500/50 dark:hover:border-white/30 hover:bg-slate-50 dark:hover:bg-white/[0.09] hover:text-slate-950 dark:hover:text-white active:scale-95",
           className,
           innerClassName
         )}

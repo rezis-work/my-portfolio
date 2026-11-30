@@ -120,10 +120,10 @@ export const ReziLogo: React.FC<ReziLogoProps> = ({
 
       {showWordmark && (
         <span className="flex flex-col leading-none">
-          <span className="font-display text-sm font-bold tracking-[0.18em] text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-200 group-hover:via-cyan-200 group-hover:to-emerald-200 transition-all">
+          <span className="font-display text-sm font-bold tracking-[0.18em] text-slate-900 dark:text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-600 group-hover:via-cyan-600 group-hover:to-emerald-600 dark:group-hover:from-violet-200 dark:group-hover:via-cyan-200 dark:group-hover:to-emerald-200 transition-all">
             REZI
           </span>
-          <span className="mt-0.5 font-mono text-[9px] tracking-[0.22em] text-white/45 uppercase">
+          <span className="mt-0.5 font-mono text-[9px] tracking-[0.22em] text-slate-500 dark:text-white/45 uppercase">
             .DEV
           </span>
         </span>

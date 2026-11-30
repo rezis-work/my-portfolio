@@ -1,7 +1,15 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Inter,
+  Space_Grotesk,
+  JetBrains_Mono,
+  Noto_Sans_Georgian,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./provider";
+import { LanguageProvider } from "@/lib/i18n";
+
+const SITE_URL = "https://rezis-portfolio-rezis-work.vercel.app";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,38 +29,142 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const notoGeorgian = Noto_Sans_Georgian({
+  subsets: ["georgian"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-georgian",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#05050A" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: "Rezi Karanadze — Senior Full-Stack Software Engineer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Rezi Karanadze — Senior Full-Stack Software Engineer",
+    template: "%s | Rezi Karanadze",
+  },
   description:
-    "Software Engineer with 7+ years of experience building scalable backend & frontend systems in TypeScript, Rust, and modern web frameworks. Contributed to Headspace, Philips, Tory Burch, and MyFreeCarValue.",
-  icons: {
-    icon: [{ url: "/rezi-logo.svg", type: "image/svg+xml" }],
-    shortcut: "/rezi-logo.svg",
+    "Software Engineer with 7+ years of experience building scalable backend & frontend systems in TypeScript, Rust, and every modern web framework. Contributed to Headspace, Philips, Tory Burch, and MyFreeCarValue.",
+  applicationName: "Rezi.dev",
+  authors: [{ name: "Rezi Karanadze", url: SITE_URL }],
+  creator: "Rezi Karanadze",
+  publisher: "Rezi Karanadze",
+  category: "technology",
+  alternates: {
+    canonical: "/",
   },
   keywords: [
     "Rezi Karanadze",
-    "Software Engineer",
+    "Revazi Karanadze",
+    "Senior Software Engineer",
     "Full-Stack Engineer",
+    "Forward Deployed Engineer",
     "TypeScript",
     "Rust",
     "React",
     "Next.js",
     "SvelteKit",
     "Vue",
-    "Portfolio",
+    "Angular",
+    "Headspace",
+    "Philips",
+    "Tory Burch",
+    "MyFreeCarValue",
+    "Georgia Software Engineer",
+    "Tbilisi Developer",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Rezi.dev",
+  },
+  icons: {
+    icon: [
+      { url: "/rezi-logo.svg", type: "image/svg+xml" },
+      { url: "/pwa-icon/192", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/rezi-logo.svg",
+  },
   openGraph: {
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["ka_GE", "es_ES"],
+    url: SITE_URL,
+    siteName: "Rezi Karanadze — Portfolio",
     title: "Rezi Karanadze — Senior Full-Stack Software Engineer",
     description:
-      "7+ years crafting high-performance frontend & backend platforms with TypeScript, Rust, and every modern web framework.",
-    type: "website",
+      "7+ years crafting high-performance frontend & backend platforms with TypeScript, Rust, and modern web frameworks. Shipped for Headspace, Philips, Tory Burch & MyFreeCarValue.",
   },
   twitter: {
     card: "summary_large_image",
+    creator: "@shikuzeki",
     title: "Rezi Karanadze — Senior Full-Stack Software Engineer",
     description:
       "7+ years building resilient full-stack products with TypeScript, Rust, and modern web frameworks.",
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: "Rezi Karanadze",
+      alternateName: "Revazi Karanadze",
+      url: SITE_URL,
+      jobTitle: "Senior Full-Stack & Forward Deployed Software Engineer",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Tbilisi",
+        addressCountry: "GE",
+      },
+      sameAs: [
+        "https://github.com/rezis-work",
+        "https://www.linkedin.com/in/rezi-karanadze/",
+        "https://x.com/shikuzeki",
+      ],
+      knowsAbout: [
+        "TypeScript",
+        "Rust",
+        "React",
+        "Next.js",
+        "SvelteKit",
+        "Vue",
+        "Angular",
+        "Node.js",
+        "Distributed Systems",
+        "WebGL",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: "Rezi Karanadze Portfolio",
+      url: SITE_URL,
+      inLanguage: ["en", "ka", "es"],
+      description:
+        "Interactive portfolio of Rezi Karanadze — Senior Full-Stack Software Engineer with 7+ years experience.",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -63,17 +175,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${notoGeorgian.variable}`}
       suppressHydrationWarning
     >
-      <body className="font-sans bg-obsidian text-white antialiased selection:bg-violet-500/30 selection:text-violet-200 overflow-x-hidden">
+      <body className="font-sans antialiased selection:bg-violet-500/30 selection:text-violet-700 dark:selection:text-violet-200 overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          forcedTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
-          {children}
+          <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

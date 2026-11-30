@@ -48,13 +48,14 @@ export const TextScramble: React.FC<{
   }, [index, words]);
 
   return (
-    <span className={`inline-flex items-center font-mono ${className}`}>
+    <span className={`inline-flex items-center font-mono max-w-full overflow-hidden ${className}`}>
       <AnimatePresence mode="wait">
         <motion.span
           key={index}
           initial={{ opacity: 0.65, filter: "blur(4px)" }}
           animate={{ opacity: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.25 }}
+          className="truncate block max-w-full"
         >
           {display}
         </motion.span>

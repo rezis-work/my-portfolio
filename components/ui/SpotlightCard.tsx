@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/utils/cn";
 
@@ -14,42 +14,46 @@ interface SpotlightCardProps {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className,
-  spotlightColor = "rgba(139, 92, 246, 0.22)",
+  spotlightColor = "rgba(139, 92, 246, 0.18)",
   enableTilt = false,
   onClick,
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+  const spotRef = useRef<HTMLDivElement | null>(null);
 
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
 
-  const rotateX = useSpring(useTransform(mouseY, [0, 1], [6, -6]), {
+  const rotateX = useSpring(useTransform(mouseY, [0, 1], [4.5, -4.5]), {
     stiffness: 260,
-    damping: 24,
+    damping: 26,
   });
-  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-6, 6]), {
+  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-4.5, 4.5]), {
     stiffness: 260,
-    damping: 24,
+    damping: 26,
   });
 
+  // Zero React state updates on pointer move -> silky 120fps scrolling & hover!
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    setCoords({ x, y });
-    if (enableTilt) {
+    if (spotRef.current) {
+      spotRef.current.style.background = `radial-gradient(460px circle at ${x}px ${y}px, ${spotlightColor}, transparent 62%)`;
+      spotRef.current.style.opacity = "1";
+    }
+    if (enableTilt && window.innerWidth >= 1024) {
       mouseX.set(x / rect.width);
       mouseY.set(y / rect.height);
     }
   };
 
-  const handleMouseEnter = () => setIsHovered(true);
-
   const handleMouseLeave = () => {
-    setIsHovered(false);
+    if (spotRef.current) {
+      spotRef.current.style.opacity = "0";
+    }
     if (enableTilt) {
       mouseX.set(0.5);
       mouseY.set(0.5);
@@ -60,7 +64,6 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
     <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       style={
@@ -73,23 +76,20 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
           : undefined
       }
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-white/[0.08] bg-obsidian-100/80 backdrop-blur-xl transition-colors duration-300 hover:border-white/[0.18]",
+        "relative overflow-hidden rounded-3xl surface-card transition-colors duration-300 hover:border-violet-500/30 dark:hover:border-white/[0.18]",
         className
       )}
     >
-      {/* Dynamic cursor spotlight */}
+      {/* Direct-DOM cursor spotlight (0 re-renders) */}
       <div
+        ref={spotRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-3xl transition-opacity duration-300"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(520px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 62%)`,
-        }}
+        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-300 hidden md:block"
       />
       {/* Top specular hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-60"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/30 dark:via-white/25 to-transparent opacity-70"
       />
       <div className="relative z-10 h-full w-full">{children}</div>
     </motion.div>

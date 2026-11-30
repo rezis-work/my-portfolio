@@ -1,20 +1,25 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTheme } from "next-themes";
 import {
   CONTACT_EMAIL,
   enterpriseProjects,
-  navItems,
   projects,
   socialMedia,
 } from "@/data";
+import { LOCALES } from "@/data/translations";
+import { useLanguage } from "@/lib/i18n";
 import {
   FiArrowUpRight,
   FiCheck,
   FiCopy,
+  FiGlobe,
   FiHash,
   FiLayers,
+  FiMoon,
   FiSearch,
+  FiSun,
   FiTerminal,
 } from "react-icons/fi";
 import { ReziLogo } from "./ReziLogo";
@@ -32,21 +37,35 @@ export const CommandPalette: React.FC<{
   open: boolean;
   onClose: () => void;
 }> = ({ open, onClose }) => {
+  const { locale, setLocale, t } = useLanguage();
+  const { resolvedTheme, setTheme } = useTheme();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const actions = useMemo<CommandAction[]>(() => {
-    const items: CommandAction[] = [
+    const isDark = resolvedTheme !== "light";
+    const navItemsLocalized = [
+      { name: t.nav.about, link: "#about" },
+      { name: t.nav.enterprise, link: "#enterprise" },
+      { name: t.nav.projects, link: "#projects" },
+      { name: t.nav.map, link: "#map" },
+      { name: t.nav.testimonials, link: "#testimonials" },
+      { name: t.nav.contact, link: "#contact" },
+    ];
+
+    return [
       {
         id: "copy-email",
-        label: copied ? "Email Copied to Clipboard!" : `Copy Email (${CONTACT_EMAIL})`,
-        group: "Quick Actions",
+        label: copied
+          ? t.command.emailCopied
+          : `${t.command.copyEmail} (${CONTACT_EMAIL})`,
+        group: t.command.groups.quick,
         hint: "Email",
         icon: copied ? (
-          <FiCheck className="text-emerald-400" />
+          <FiCheck className="text-emerald-500" />
         ) : (
-          <FiCopy className="text-violet-300" />
+          <FiCopy className="text-violet-500 dark:text-violet-300" />
         ),
         run: () => {
           navigator.clipboard?.writeText(CONTACT_EMAIL);
@@ -54,15 +73,41 @@ export const CommandPalette: React.FC<{
           setTimeout(() => {
             setCopied(false);
             onClose();
-          }, 800);
+          }, 700);
         },
       },
-      ...navItems.map((n) => ({
-        id: `nav-${n.name}`,
-        label: `Jump to ${n.name}`,
-        group: "Navigation",
+      {
+        id: "toggle-theme",
+        label: t.command.toggleTheme,
+        group: t.command.groups.quick,
+        hint: isDark ? "Light" : "Dark",
+        icon: isDark ? (
+          <FiSun className="text-amber-400" />
+        ) : (
+          <FiMoon className="text-violet-600" />
+        ),
+        run: () => {
+          setTheme(isDark ? "light" : "dark");
+          onClose();
+        },
+      },
+      ...LOCALES.filter((l) => l.code !== locale).map((l) => ({
+        id: `lang-${l.code}`,
+        label: `${t.command.switchLang}: ${l.native} (${l.label})`,
+        group: t.command.groups.quick,
+        hint: l.label,
+        icon: <FiGlobe className="text-cyan-500 dark:text-cyan-300" />,
+        run: () => {
+          setLocale(l.code);
+          onClose();
+        },
+      })),
+      ...navItemsLocalized.map((n) => ({
+        id: `nav-${n.link}`,
+        label: `${t.command.jumpTo} ${n.name}`,
+        group: t.command.groups.nav,
         hint: n.link,
-        icon: <FiHash className="text-cyan-300" />,
+        icon: <FiHash className="text-cyan-500 dark:text-cyan-300" />,
         run: () => {
           onClose();
           const el = document.querySelector(n.link);
@@ -71,8 +116,8 @@ export const CommandPalette: React.FC<{
       })),
       ...enterpriseProjects.map((ep) => ({
         id: `ent-${ep.id}`,
-        label: `${ep.brand} — ${ep.domain}`,
-        group: "Enterprise Brands",
+        label: `${ep.brand} — ${t.enterprise.items[ep.id]?.domain || ep.domain}`,
+        group: t.command.groups.enterprise,
         hint: "Live",
         icon: <FiLayers style={{ color: ep.accentHex }} />,
         run: () => {
@@ -80,11 +125,11 @@ export const CommandPalette: React.FC<{
           onClose();
         },
       })),
-      ...projects.slice(0, 5).map((p) => ({
+      ...projects.map((p) => ({
         id: `proj-${p.id}`,
-        label: `${p.title} — ${p.subtitle}`,
-        group: "Personal Projects",
-        hint: p.category,
+        label: `${p.title} — ${t.projects.items[p.id]?.subtitle || p.subtitle}`,
+        group: t.command.groups.projects,
+        hint: t.projects.categories[p.category] || p.category,
         icon: <FiTerminal style={{ color: p.accentHex }} />,
         run: () => {
           window.open(p.link, "_blank", "noopener,noreferrer");
@@ -93,18 +138,17 @@ export const CommandPalette: React.FC<{
       })),
       ...socialMedia.map((s) => ({
         id: `soc-${s.id}`,
-        label: `Open ${s.name}`,
-        group: "Social",
+        label: `${t.command.open} ${s.name}`,
+        group: t.command.groups.social,
         hint: "External",
-        icon: <FiArrowUpRight className="text-white/70" />,
+        icon: <FiArrowUpRight className="text-slate-600 dark:text-white/70" />,
         run: () => {
           window.open(s.link, "_blank", "noopener,noreferrer");
           onClose();
         },
       })),
     ];
-    return items;
-  }, [copied, onClose]);
+  }, [copied, locale, onClose, resolvedTheme, setLocale, setTheme, t]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -156,37 +200,37 @@ export const CommandPalette: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[7500] flex items-start justify-center bg-black/70 backdrop-blur-md px-4 pt-[12vh]"
+          transition={{ duration: 0.16 }}
+          className="fixed inset-0 z-[7500] flex items-start justify-center bg-slate-950/60 dark:bg-black/75 backdrop-blur-md px-4 pt-[10vh] sm:pt-[12vh]"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: -14 }}
+            initial={{ opacity: 0, scale: 0.94, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -10 }}
+            exit={{ opacity: 0, scale: 0.95, y: -8 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-obsidian-100/95 shadow-[0_30px_100px_rgba(0,0,0,0.85),0_0_50px_rgba(139,92,246,0.2)] backdrop-blur-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-obsidian-100 shadow-[0_30px_100px_rgba(0,0,0,0.45)] dark:shadow-[0_30px_100px_rgba(0,0,0,0.85)]"
           >
-            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-              <FiSearch className="h-4 w-4 text-violet-300 shrink-0" />
+            <div className="flex items-center gap-3 border-b border-slate-200 dark:border-white/10 px-4 py-3.5">
+              <FiSearch className="h-4 w-4 text-violet-600 dark:text-violet-300 shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects, brands, sections, or actions..."
-                className="w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none"
+                placeholder={t.command.placeholder}
+                className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/40 focus:outline-none"
               />
-              <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 text-[10px] font-mono text-white/50">
+              <kbd className="rounded border border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/5 px-1.5 py-0.5 text-[10px] font-mono text-slate-500 dark:text-white/50">
                 ESC
               </kbd>
             </div>
 
             <div className="max-h-[55vh] overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <div className="py-10 text-center text-sm text-white/40 font-mono">
-                  No matching command found.
+                <div className="py-10 text-center text-sm text-slate-400 dark:text-white/40 font-mono">
+                  {t.command.empty}
                 </div>
               ) : (
                 filtered.map((item, idx) => {
@@ -199,25 +243,25 @@ export const CommandPalette: React.FC<{
                       onClick={item.run}
                       className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                         isSelected
-                          ? "bg-violet-500/20 text-white border border-violet-400/30"
-                          : "text-white/75 border border-transparent hover:bg-white/[0.04]"
+                          ? "bg-violet-500/15 dark:bg-violet-500/20 text-slate-950 dark:text-white border border-violet-500/30"
+                          : "text-slate-700 dark:text-white/75 border border-transparent hover:bg-slate-100 dark:hover:bg-white/[0.04]"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] border border-white/10">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10">
                           {item.icon}
                         </span>
                         <div className="min-w-0">
                           <p className="text-sm font-medium truncate">
                             {item.label}
                           </p>
-                          <p className="text-[11px] font-mono text-white/40">
+                          <p className="text-[11px] font-mono text-slate-500 dark:text-white/40">
                             {item.group}
                           </p>
                         </div>
                       </div>
                       {item.hint && (
-                        <span className="shrink-0 rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[10px] font-mono text-white/50">
+                        <span className="shrink-0 rounded-full bg-slate-100 dark:bg-white/[0.05] px-2.5 py-0.5 text-[10px] font-mono text-slate-500 dark:text-white/50">
                           {item.hint}
                         </span>
                       )}
@@ -227,12 +271,12 @@ export const CommandPalette: React.FC<{
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/10 px-4 py-2.5 text-[11px] font-mono text-white/40">
+            <div className="flex items-center justify-between border-t border-slate-200 dark:border-white/10 px-4 py-2.5 text-[11px] font-mono text-slate-500 dark:text-white/40">
               <span className="flex items-center gap-2">
                 <ReziLogo size={18} showWordmark={false} />
-                Rezi&apos;s Command Center
+                {t.command.footerTitle}
               </span>
-              <span>↑↓ Navigate · ↵ Select</span>
+              <span className="hidden sm:inline">{t.command.footerHint}</span>
             </div>
           </motion.div>
         </motion.div>

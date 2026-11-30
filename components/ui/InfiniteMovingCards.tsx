@@ -50,14 +50,14 @@ export const InfiniteMovingCards = ({
     <div
       ref={containerRef}
       className={cn(
-        "scroller relative z-20 w-full max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]",
+        "scroller relative z-20 w-full max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]",
         className
       )}
     >
       <ul
         ref={scrollerRef}
         className={cn(
-          "flex min-w-full shrink-0 gap-6 py-4 w-max flex-nowrap",
+          "flex min-w-full shrink-0 gap-5 sm:gap-6 py-4 w-max flex-nowrap will-change-transform",
           start && "animate-scroll",
           pauseOnHover && "hover:[animation-play-state:paused]"
         )}
@@ -65,38 +65,40 @@ export const InfiniteMovingCards = ({
         {items.map((item, idx) => (
           <li
             key={`${item.name}-${idx}`}
-            className="w-[85vw] sm:w-[460px] md:w-[520px] relative rounded-3xl border border-white/[0.09] flex-shrink-0 p-7 sm:p-9 glass-panel transition-all duration-300 hover:border-violet-400/35 hover:shadow-[0_0_40px_rgba(139,92,246,0.12)]"
+            className="w-[82vw] sm:w-[440px] md:w-[500px] relative rounded-3xl surface-card flex-shrink-0 p-6 sm:p-8 transition-colors duration-300 hover:border-violet-500/40"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/40 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent"
             />
-            <blockquote className="flex h-full flex-col justify-between gap-6">
+            <blockquote className="flex h-full flex-col justify-between gap-5">
               <div className="relative">
                 <span
                   aria-hidden="true"
-                  className="font-display text-5xl leading-none text-violet-400/30 select-none block -mb-3"
+                  className="font-display text-5xl leading-none text-violet-500/30 select-none block -mb-3"
                 >
                   &ldquo;
                 </span>
-                <p className="relative z-10 text-sm sm:text-base leading-relaxed text-white/85 font-normal">
+                <p className="relative z-10 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-white/85 font-normal">
                   {item.quote}
                 </p>
               </div>
 
-              <div className="relative z-10 flex items-center gap-3.5 pt-4 border-t border-white/[0.07]">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-violet-400/30 bg-violet-500/15 p-0.5">
+              <div className="relative z-10 flex items-center gap-3.5 pt-4 border-t border-slate-200 dark:border-white/[0.07]">
+                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-violet-500/30 bg-violet-500/15 p-0.5">
                   <img
                     src={item.img}
                     alt={item.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full rounded-full object-cover"
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm sm:text-base font-display font-semibold text-white truncate">
+                  <p className="text-sm sm:text-base font-display font-semibold text-slate-900 dark:text-white truncate">
                     {item.name}
                   </p>
-                  <p className="text-xs font-mono text-white/55 truncate">
+                  <p className="text-xs font-mono text-slate-500 dark:text-white/55 truncate">
                     {item.title}
                   </p>
                 </div>
