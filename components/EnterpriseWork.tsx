@@ -114,15 +114,27 @@ const EnterpriseWork = () => {
                   {/* Brand Story & Engineering Highlights */}
                   <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
                     <div>
-                      <div className="flex items-center gap-2.5 text-xs font-mono text-white/55">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-white/55">
                         <span style={{ color: item.accentHex }}>0{idx + 1}</span>
                         <span>/</span>
                         <span>{item.domain}</span>
                       </div>
 
-                      <h3 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                        {item.brand}
-                      </h3>
+                      <div className="mt-2.5 flex flex-wrap items-center gap-3">
+                        <h3 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                          {item.brand}
+                        </h3>
+                        <span
+                          className="inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] font-medium"
+                          style={{
+                            borderColor: `${item.accentHex}55`,
+                            backgroundColor: `${item.accentHex}18`,
+                            color: item.accentTo,
+                          }}
+                        >
+                          {item.role}
+                        </span>
+                      </div>
 
                       <p
                         className="mt-1.5 text-sm font-medium"

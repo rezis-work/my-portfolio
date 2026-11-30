@@ -65,7 +65,7 @@ export const navItems: NavItem[] = [
 export const heroStats = [
   { value: 7, suffix: "+", label: "Years Engineering" },
   { value: 100, suffix: "+", label: "Engineers Mentored" },
-  { value: 3, suffix: "", label: "Global Enterprise Brands" },
+  { value: 4, suffix: "+", label: "Flagship Platforms" },
   { value: 100, suffix: "%", label: "End-to-End Ownership" },
 ];
 
@@ -163,6 +163,34 @@ export const enterpriseProjects: EnterpriseProject[] = [
     accentTo: "#F5E6B3",
     accentHex: "#D4AF37",
     badge: "Luxury E-Commerce",
+  },
+  {
+    id: "myfreecarvalue",
+    brand: "MyFreeCarValue",
+    role: "Forward Deployed Engineer",
+    domain: "Automotive FinTech & Claims Intelligence",
+    tagline: "Instant diminished value & total loss claim valuation platform",
+    description:
+      "Operated as a Forward Deployed Engineer partnering directly with domain stakeholders to rapidly architect, deploy, and iterate on vehicle valuation pipelines and high-converting claim estimate journeys.",
+    highlights: [
+      "Embedded directly with product & claims experts to ship production valuation workflows at high speed",
+      "Engineered responsive diminished-value and total-loss estimation flows with instant market feedback",
+      "Owned full-stack delivery from TypeScript UI & lead funnels to backend valuation integrations",
+    ],
+    stack: [
+      "Forward Deployed",
+      "TypeScript",
+      "Full-Stack",
+      "Valuation APIs",
+      "Next.js",
+      "Conversion UX",
+    ],
+    image: "/projects/myfreecarvalue.jpg",
+    link: "https://myfreecarvalue.com/",
+    accentFrom: "#14B8A6",
+    accentTo: "#38BDF8",
+    accentHex: "#14B8A6",
+    badge: "Forward Deployed · Auto FinTech",
   },
 ];
 
@@ -273,14 +301,14 @@ export const workExperience: ExperienceItem[] = [
   {
     id: 1,
     period: "2023 — Present",
-    title: "Senior Full-Stack Software Engineer",
-    company: "Global Enterprise & Product Teams (Headspace · Philips · Tory Burch)",
+    title: "Senior Full-Stack & Forward Deployed Engineer",
+    company: "Headspace · Philips · Tory Burch · MyFreeCarValue",
     location: "Remote · Global",
-    desc: "Architecting high-scale frontend & backend systems across global consumer brands and independent SaaS products using TypeScript, Rust, and modern web frameworks.",
+    desc: "Architecting high-scale frontend & backend systems across global consumer brands, forward-deployed customer engineering engagements, and independent SaaS products using TypeScript, Rust, and modern web frameworks.",
     highlights: [
       "Shipped production web platforms & design systems for Headspace, Philips, and Tory Burch",
-      "Built high-performance backend services & tooling in Rust and Node.js / TypeScript",
-      "Led frontend architecture across React, Next.js, SvelteKit, Vue, and micro-frontend ecosystems",
+      "Served as Forward Deployed Engineer on MyFreeCarValue, delivering end-to-end auto valuation & claims workflows",
+      "Built high-performance backend services & tooling in Rust and Node.js / TypeScript across modern frontend ecosystems",
     ],
     tags: ["TypeScript", "Rust", "React / Next.js", "SvelteKit", "Node.js", "System Design"],
   },

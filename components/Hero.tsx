@@ -11,8 +11,8 @@ import { SiRust, SiTypescript } from "react-icons/si";
 const SCRAMBLE_ROLES = [
   "TypeScript · Rust · Full-Stack Systems",
   "React · Next.js · SvelteKit · Vue · Angular",
-  "Production Scale @ Headspace · Philips · Tory Burch",
-  "Resilient Backends & 60fps Interactive UIs",
+  "Headspace · Philips · Tory Burch · MyFreeCarValue",
+  "Forward Deployed & High-Scale Web Engineering",
 ];
 
 const CountUp: React.FC<{ target: number; suffix: string }> = ({
@@ -194,6 +194,11 @@ const Hero: React.FC<{ onOpenCommand?: () => void }> = ({ onOpenCommand }) => {
               {
                 name: "TORY BURCH",
                 dot: "#D4AF37",
+                href: "#enterprise",
+              },
+              {
+                name: "MYFREECARVALUE",
+                dot: "#14B8A6",
                 href: "#enterprise",
               },
             ].map((brand) => (
