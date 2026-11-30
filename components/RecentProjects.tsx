@@ -12,6 +12,7 @@ const CATEGORIES = [
   "Entertainment",
   "Food & Discovery",
   "Creator Platform",
+  "Gaming",
 ] as const;
 
 const RecentProjects = () => {
@@ -78,8 +79,9 @@ const RecentProjects = () => {
           Independent products I designed, engineered, and shipped end-to-end —{" "}
           <span className="text-emerald-300 font-medium">Financinio</span>,{" "}
           <span className="text-amber-300 font-medium">CineBridge</span>,{" "}
-          <span className="text-orange-300 font-medium">GeoRestaurants</span>, and{" "}
-          <span className="text-rose-300 font-medium">GeTube</span>.
+          <span className="text-orange-300 font-medium">GeoRestaurants</span>,{" "}
+          <span className="text-rose-300 font-medium">GeTube</span>, and{" "}
+          <span className="text-teal-300 font-medium">Neon Vault</span>.
         </motion.p>
 
         {/* Interactive Spring Filter Tabs */}
@@ -125,7 +127,12 @@ const RecentProjects = () => {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="perspective-1000"
+                className={`perspective-1000 ${
+                  featuredProjects.length % 2 === 1 &&
+                  idx === featuredProjects.length - 1
+                    ? "lg:col-span-2 lg:w-[calc(50%-0.75rem)] lg:mx-auto"
+                    : ""
+                }`}
               >
                 <SpotlightCard
                   enableTilt

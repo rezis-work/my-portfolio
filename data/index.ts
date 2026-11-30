@@ -26,7 +26,12 @@ export interface PersonalProject {
   subtitle: string;
   des: string;
   longDes: string;
-  category: "FinTech" | "Entertainment" | "Food & Discovery" | "Creator Platform";
+  category:
+    | "FinTech"
+    | "Entertainment"
+    | "Food & Discovery"
+    | "Creator Platform"
+    | "Gaming";
   featured?: boolean;
   img: string;
   stack: string[];
@@ -253,6 +258,21 @@ export const projects: PersonalProject[] = [
     stack: ["SvelteKit", "TypeScript", "Tailwind CSS", "AI Studio", "Gamification"],
     link: "https://getube.vercel.app/",
     accentHex: "#F43F5E",
+    year: "2026",
+  },
+  {
+    id: 5,
+    title: "Neon Vault",
+    subtitle: "21-Game 60fps PixiJS Casino & Arcade Platform",
+    des: "Play 21 luxury originals, 6×5 cascading & 3×3 retro video slots, Crash, Blackjack, Roulette, and VIP tables with silky 60fps PixiJS gameplay and instant play-money payouts.",
+    longDes:
+      "High-frame-rate browser gaming platform engineered with Next.js, TypeScript, and PixiJS WebGL rendering. Features 21 playable originals, cascading & retro video slots, classic Vegas table games, audio engine, live wallet & history tracking, and instant play credits.",
+    category: "Gaming",
+    featured: true,
+    img: "/projects/neon-vault.png",
+    stack: ["Next.js", "TypeScript", "PixiJS (60fps)", "WebGL / Canvas", "Tailwind CSS"],
+    link: "https://rezis-games.vercel.app/",
+    accentHex: "#34D399",
     year: "2026",
   },
 ];
