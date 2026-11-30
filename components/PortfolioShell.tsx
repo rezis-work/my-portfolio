@@ -3,8 +3,8 @@ import React, { useEffect, useState } from "react";
 import Approach from "@/components/Approach";
 import Clients from "@/components/Clients";
 import EnterpriseWork from "@/components/EnterpriseWork";
-import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
+import GlobalImpactMap from "@/components/GlobalImpactMap";
 import Grid from "@/components/Grid";
 import Hero from "@/components/Hero";
 import RecentProjects from "@/components/RecentProjects";
@@ -58,7 +58,7 @@ export const PortfolioShell: React.FC = () => {
         <Grid />
         <EnterpriseWork />
         <RecentProjects />
-        <Experience />
+        <GlobalImpactMap />
         <Approach />
         <Clients />
         <Footer />

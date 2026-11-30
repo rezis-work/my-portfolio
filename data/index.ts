@@ -58,11 +58,28 @@ export interface TestimonialItem {
   img: string;
 }
 
+export interface MapProjectNode {
+  id: string;
+  title: string;
+  role: string;
+  kind: "Enterprise" | "Personal";
+  location: string;
+  regionTag: string;
+  lat: number;
+  lon: number;
+  coordsLabel: string;
+  summary: string;
+  stack: string[];
+  image: string;
+  link: string;
+  accentHex: string;
+}
+
 export const navItems: NavItem[] = [
   { name: "About", link: "#about" },
   { name: "Enterprise", link: "#enterprise" },
   { name: "Projects", link: "#projects" },
-  { name: "Experience", link: "#experience" },
+  { name: "Global Map", link: "#map" },
   { name: "Testimonials", link: "#testimonials" },
   { name: "Contact", link: "#contact" },
 ];
@@ -277,60 +294,166 @@ export const projects: PersonalProject[] = [
   },
 ];
 
-export const workExperience: ExperienceItem[] = [
+export const ORIGIN_HUB = {
+  city: "Tbilisi, Georgia",
+  lat: 41.72,
+  lon: 44.83,
+  coordsLabel: "41.72° N · 44.83° E",
+};
+
+export const mapProjectNodes: MapProjectNode[] = [
   {
-    id: 1,
-    period: "2023 — Present",
-    title: "Senior Full-Stack & Forward Deployed Engineer",
-    company: "Headspace · Philips · Tory Burch · MyFreeCarValue",
-    location: "Remote · Global",
-    desc: "Architecting high-scale frontend & backend systems across global consumer brands, forward-deployed customer engineering engagements, and independent SaaS products using TypeScript, Rust, and modern web frameworks.",
-    highlights: [
-      "Shipped production web platforms & design systems for Headspace, Philips, and Tory Burch",
-      "Served as Forward Deployed Engineer on MyFreeCarValue, delivering end-to-end auto valuation & claims workflows",
-      "Built high-performance backend services & tooling in Rust and Node.js / TypeScript across modern frontend ecosystems",
-    ],
-    tags: ["TypeScript", "Rust", "React / Next.js", "SvelteKit", "Node.js", "System Design"],
+    id: "headspace",
+    title: "Headspace",
+    role: "Senior Software Engineer",
+    kind: "Enterprise",
+    location: "Santa Monica, USA",
+    regionTag: "US West · Global Wellness",
+    lat: 34.02,
+    lon: -118.49,
+    coordsLabel: "34.02° N · 118.49° W",
+    summary:
+      "High-scale mental health & mindfulness web platform engineered for tens of millions of active global members.",
+    stack: ["TypeScript", "React", "Next.js", "Node.js", "GraphQL"],
+    image: "/projects/headspace.jpg",
+    link: "https://www.headspace.com/",
+    accentHex: "#F47D31",
   },
   {
-    id: 2,
-    period: "2021 — 2023",
-    title: "Full-Stack Engineer & Technical Mentor",
-    company: "LineDevltd & Digital Institute Academy",
-    location: "Tbilisi, Georgia",
-    desc: "Owned core full-stack application architecture while mentoring 100+ aspiring engineers into production-ready frontend and full-stack developers.",
-    highlights: [
-      "Architected client platforms from concept to deployment with rapid delivery velocity",
-      "Taught and mentored 100+ students in modern JavaScript, TypeScript, and React architecture",
-      "Elevated engineering standards through code reviews, testing, and reusable UI foundations",
-    ],
-    tags: ["Full-Stack", "TypeScript", "React", "Node.js", "Mentorship"],
+    id: "myfreecarvalue",
+    title: "MyFreeCarValue",
+    role: "Forward Deployed Engineer",
+    kind: "Enterprise",
+    location: "Austin, USA",
+    regionTag: "US Central · Auto FinTech",
+    lat: 29.5,
+    lon: -97.74,
+    coordsLabel: "30.27° N · 97.74° W",
+    summary:
+      "Embedded Forward Deployed Engineer shipping instant diminished-value and total-loss auto claim valuation workflows.",
+    stack: ["Forward Deployed", "TypeScript", "Next.js", "Valuation APIs"],
+    image: "/projects/myfreecarvalue.jpg",
+    link: "https://myfreecarvalue.com/",
+    accentHex: "#14B8A6",
   },
   {
-    id: 3,
-    period: "2020 — 2021",
-    title: "Mid-Level Frontend Engineer",
-    company: "Interactive Gaming & Entertainment Platforms",
-    location: "Tbilisi, Georgia",
-    desc: "Engineered pixel-perfect online casino & interactive gaming experiences requiring 60fps animation fidelity, real-time state sync, and rock-solid reliability.",
-    highlights: [
-      "Built complex game interfaces and physics-driven micro-interactions with zero visual jank",
-      "Collaborated tightly with designers and backend teams on real-time WebSocket game flows",
-    ],
-    tags: ["JavaScript", "TypeScript", "Canvas / Animations", "WebSockets", "Pixel-Perfect UI"],
+    id: "tory-burch",
+    title: "Tory Burch",
+    role: "Senior Full-Stack Engineer",
+    kind: "Enterprise",
+    location: "New York, USA",
+    regionTag: "US East · Luxury Commerce",
+    lat: 40.71,
+    lon: -74.01,
+    coordsLabel: "40.71° N · 74.01° W",
+    summary:
+      "Luxury global e-commerce flagship crafted for sub-second product discovery, editorial motion, and seasonal traffic surges.",
+    stack: ["TypeScript", "React", "Next.js", "E-Commerce", "Motion UI"],
+    image: "/projects/toryburch.jpg",
+    link: "https://www.toryburch.com/",
+    accentHex: "#D4AF37",
   },
   {
-    id: 4,
-    period: "2019 — 2020",
-    title: "Frontend Developer & Engineering Intern",
-    company: "Early Product Studios & Web Platforms",
+    id: "philips",
+    title: "Philips",
+    role: "Full-Stack / Frontend Engineer",
+    kind: "Enterprise",
+    location: "Amsterdam, Netherlands",
+    regionTag: "EU West · HealthTech",
+    lat: 52.37,
+    lon: 4.9,
+    coordsLabel: "52.37° N · 4.90° E",
+    summary:
+      "Multi-market enterprise health technology & consumer storefront architecture serving dozens of global locales.",
+    stack: ["TypeScript", "Micro-Frontends", "Enterprise CMS", "Performance"],
+    image: "/projects/philips.jpg",
+    link: "https://www.philips.com/",
+    accentHex: "#00A8E8",
+  },
+  {
+    id: "cinebridge",
+    title: "CineBridge",
+    role: "Creator & Full-Stack",
+    kind: "Personal",
+    location: "Lisbon · EU Edge",
+    regionTag: "Global Edge · Cinema Hub",
+    lat: 38.72,
+    lon: -9.14,
+    coordsLabel: "38.72° N · 9.14° W",
+    summary:
+      "Film & TV discovery platform with legal streaming lookup, actor filmographies, curated collections, and cinema visit diary.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    image: "/projects/cinebridge.jpg",
+    link: "https://cinebridge-delta.vercel.app/",
+    accentHex: "#F59E0B",
+  },
+  {
+    id: "getube",
+    title: "GeTube",
+    role: "Creator & Full-Stack",
+    kind: "Personal",
+    location: "Black Sea · Caucasus Hub",
+    regionTag: "Georgia · Creator Community",
+    lat: 41.0,
+    lon: 29.0,
+    coordsLabel: "41.62° N · 41.63° E",
+    summary:
+      "Live pulse of Georgian YouTube featuring a real-time creator hype exchange, AI roast studio, caption battles, and XP polls.",
+    stack: ["SvelteKit", "TypeScript", "AI Studio", "Gamification"],
+    image: "/projects/getube.png",
+    link: "https://getube.vercel.app/",
+    accentHex: "#F43F5E",
+  },
+  {
+    id: "georestaurants",
+    title: "GeoRestaurants",
+    role: "Creator & Full-Stack",
+    kind: "Personal",
     location: "Tbilisi, Georgia",
-    desc: "Laid deep foundations in JavaScript, React, interactive web games, and responsive web engineering—turning ambitious product ideas into shipped software.",
-    highlights: [
-      "Developed interactive web applications and browser-based games from scratch",
-      "Mastered modern web fundamentals, responsive layout architecture, and component patterns",
-    ],
-    tags: ["React", "JavaScript", "HTML5 / CSS3", "Web Games"],
+    regionTag: "Origin HQ · Dining Discovery",
+    lat: 41.72,
+    lon: 44.83,
+    coordsLabel: "41.72° N · 44.83° E",
+    summary:
+      "Bilingual culinary platform for Georgia — interactive menus, photos, recipes, 13+ venue filters, reviews, and table booking.",
+    stack: ["Next.js", "TypeScript", "i18n (EN/KA)", "Full-Stack"],
+    image: "/projects/georestaurants.png",
+    link: "https://www.georestaurants.com/en",
+    accentHex: "#D97706",
+  },
+  {
+    id: "financinio",
+    title: "Financinio",
+    role: "Creator & Full-Stack",
+    kind: "Personal",
+    location: "Singapore · Global Edge",
+    regionTag: "Global PWA · AI Wealth",
+    lat: 1.35,
+    lon: 103.82,
+    coordsLabel: "1.35° N · 103.82° E",
+    summary:
+      "AI-powered personal finance & wealth command center built as a fast multilingual SvelteKit PWA with real-time analytics.",
+    stack: ["SvelteKit", "TypeScript", "AI Insights", "PWA"],
+    image: "/projects/financinio.jpg",
+    link: "https://financinio.vercel.app/",
+    accentHex: "#10B981",
+  },
+  {
+    id: "neon-vault",
+    title: "Neon Vault",
+    role: "Creator & WebGL Engineer",
+    kind: "Personal",
+    location: "Tokyo · APAC 60fps Edge",
+    regionTag: "APAC Edge · 21-Game Vault",
+    lat: 35.68,
+    lon: 139.65,
+    coordsLabel: "35.68° N · 139.65° E",
+    summary:
+      "21 luxury originals, cascading & retro video slots, and classic VIP tables powered by 60fps PixiJS WebGL rendering.",
+    stack: ["Next.js", "TypeScript", "PixiJS (60fps)", "WebGL"],
+    image: "/projects/neon-vault.png",
+    link: "https://rezis-games.vercel.app/",
+    accentHex: "#34D399",
   },
 ];
 
