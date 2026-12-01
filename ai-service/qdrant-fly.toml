@@ -1,0 +1,17 @@
+app = "rezi-portfolio-qdrant"
+primary_region = "fra"
+
+[build]
+  image = "qdrant/qdrant:latest"
+
+[env]
+  QDRANT__SERVICE__HTTP_PORT = "6333"
+  QDRANT__SERVICE__GRPC_PORT = "6334"
+
+[mounts]
+  source = "qdrant_data"
+  destination = "/qdrant/storage"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

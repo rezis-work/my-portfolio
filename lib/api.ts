@@ -2,7 +2,12 @@ export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL || ""
 ).replace(/\/$/, "");
 
+export const AI_BASE_URL = (
+  process.env.NEXT_PUBLIC_AI_URL || ""
+).replace(/\/$/, "");
+
 export const isApiConfigured = () => API_BASE_URL.length > 0;
+export const isAiConfigured = () => AI_BASE_URL.length > 0;
 
 const TOKEN_KEY = "rezi_api_jwt";
 
@@ -335,6 +340,52 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 };
+
+export interface BlogAiSource {
+  slug: string;
+  title: string;
+  section: string;
+  snippet: string;
+  score: number;
+}
+
+export interface BlogAiResponse {
+  answer: string;
+  intent: string;
+  used_cross_blog: boolean;
+  sources: BlogAiSource[];
+  follow_ups: string[];
+}
+
+export async function chatWithBlogAi(payload: {
+  slug: string;
+  post_title: string;
+  question: string;
+  history: { role: "user" | "assistant"; content: string }[];
+}): Promise<BlogAiResponse> {
+  if (!AI_BASE_URL) {
+    throw new ApiError(
+      503,
+      "NEXT_PUBLIC_AI_URL is not configured yet. Set it to your Fly.io LangGraph AI URL."
+    );
+  }
+  const res = await fetch(`${AI_BASE_URL}/api/ai/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const detail =
+      typeof data?.detail === "string"
+        ? data.detail
+        : typeof data?.error === "string"
+        ? data.error
+        : `AI request failed (${res.status})`;
+    throw new ApiError(res.status, detail);
+  }
+  return data as BlogAiResponse;
+}
 
 // Starter preview articles shown cleanly before NEXT_PUBLIC_API_URL is attached
 export const FALLBACK_PREVIEW_POSTS: PostDetail[] = [

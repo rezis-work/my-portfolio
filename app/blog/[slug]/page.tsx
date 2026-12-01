@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { PortalHeader } from "@/components/PortalHeader";
+import { BlogAIChatbot } from "@/components/BlogAIChatbot";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import {
   api,
@@ -241,6 +242,9 @@ export default function BlogPostPage() {
               <div className="mt-6">
                 <MarkdownRenderer content={post.content_md} />
               </div>
+
+              {/* Embedded LangChain + LangGraph + Qdrant AI Assistant */}
+              <BlogAIChatbot slug={post.slug} postTitle={post.title} />
             </article>
 
             {/* Comments Section */}
