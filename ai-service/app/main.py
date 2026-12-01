@@ -39,6 +39,7 @@ class ChatRequest(BaseModel):
     slug: str = Field(..., min_length=1, max_length=200)
     post_title: str = Field(default="", max_length=300)
     question: str = Field(..., min_length=2, max_length=1200)
+    mode: Literal["concise", "detailed"] = "concise"
     history: list[ChatMessage] = Field(default_factory=list, max_length=12)
 
 
@@ -98,6 +99,7 @@ def chat_with_blog(req: ChatRequest):
                 "slug": req.slug,
                 "post_title": resolved_title,
                 "question": req.question.strip(),
+                "mode": req.mode,
                 "history": [m.model_dump() for m in req.history],
                 "intent": "article_qa",
                 "search_query": req.question.strip(),

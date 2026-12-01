@@ -16,6 +16,7 @@ class BlogAgentState(TypedDict):
     slug: str
     post_title: str
     question: str
+    mode: str
     history: list[dict[str, str]]
     intent: str
     search_query: str
@@ -126,17 +127,25 @@ def build_blog_rag_graph(settings: Settings, store: BlogVectorStore):
             for m in state.get("history", [])[-6:]
         )
 
+        mode = state.get("mode", "concise")
+        length_rule = (
+            "STRICT BREVITY: Keep answers super crisp and scannable — max 90-130 words (2-4 short bullets or 1 tight paragraph + a tiny code snippet only if directly helpful). No fluff, no preamble."
+            if mode == "concise"
+            else "Provide a clear, structured deep-dive (up to ~260 words) with concise headings, practical examples, and trade-offs."
+        )
+
         system_prompt = (
             "You are Rezi's AI Engineering Assistant embedded inside Rezi Karanadze's technical blog.\n"
             "Rezi is a Senior Full-Stack & Forward Deployed Engineer (7+ years, TypeScript, Rust, React/Next/SvelteKit).\n"
             "Rules:\n"
-            "1. Ground your answer primarily in the retrieved Qdrant context below. Be crisp, practical, and senior-level.\n"
-            "2. Use clean Markdown (headings, bullets, inline `code`, and fenced code blocks where helpful).\n"
-            "3. Match the user's language (English, Georgian, or Spanish) if they ask in that language.\n"
-            "4. Never fabricate claims about the article that aren't in the context.\n"
-            "5. Return STRICT JSON with keys:\n"
+            f"1. {length_rule}\n"
+            "2. Ground your answer primarily in the retrieved Qdrant context below. Be practical and senior-level.\n"
+            "3. Use clean Markdown (inline `code`, bold highlights, short bullets; avoid repeating the question).\n"
+            "4. Match the user's language (English, Georgian, or Spanish) if they ask in that language.\n"
+            "5. Never fabricate claims about the article that aren't in the context.\n"
+            "6. Return STRICT JSON with keys:\n"
             '   - "answer": string (Markdown response)\n'
-            '   - "follow_ups": array of 3 concise, insightful follow-up questions (each <= 10 words)\n'
+            '   - "follow_ups": array of 3 crisp follow-up questions (each <= 8 words)\n'
         )
 
         user_prompt = (

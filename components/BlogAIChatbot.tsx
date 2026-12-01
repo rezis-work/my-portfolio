@@ -9,6 +9,9 @@ import {
   FiChevronUp,
   FiCpu,
   FiDatabase,
+  FiMaximize2,
+  FiMinimize2,
+  FiRotateCcw,
   FiSend,
   FiX,
   FiZap,
@@ -26,22 +29,29 @@ interface ChatTurn {
 }
 
 const STARTER_PROMPTS = [
-  "Summarize the key takeaways from this article",
-  "Walk me through the code examples step by step",
-  "What production mistakes should I avoid here?",
-  "Quiz me with 3 senior interview questions on this post",
+  "TL;DR in 3 bullets",
+  "Explain the code examples",
+  "Common mistakes to avoid?",
+  "3 quick interview questions",
 ];
 
 export const BlogAIChatbot: React.FC<{
   slug: string;
   postTitle: string;
-}> = ({ slug, postTitle }) => {
+  externalOpenTrigger?: number;
+}> = ({ slug, postTitle, externalOpenTrigger = 0 }) => {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [mode, setMode] = useState<"concise" | "detailed">("concise");
   const [messages, setMessages] = useState<ChatTurn[]>([]);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const [expandedSources, setExpandedSources] = useState<Record<string, boolean>>({});
   const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (externalOpenTrigger > 0) setOpen(true);
+  }, [externalOpenTrigger]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -70,7 +80,7 @@ export const BlogAIChatbot: React.FC<{
 
     const historyPayload = messages
       .filter((m) => !m.error)
-      .slice(-8)
+      .slice(-6)
       .map((m) => ({ role: m.role, content: m.content }));
 
     setMessages((prev) => [...prev, userTurn]);
@@ -82,19 +92,22 @@ export const BlogAIChatbot: React.FC<{
         slug,
         post_title: postTitle,
         question: trimmed,
+        mode,
         history: historyPayload,
       });
 
-      const assistantTurn: ChatTurn = {
-        id: `a-${Date.now()}`,
-        role: "assistant",
-        content: res.answer,
-        intent: res.intent,
-        used_cross_blog: res.used_cross_blog,
-        sources: res.sources,
-        follow_ups: res.follow_ups,
-      };
-      setMessages((prev) => [...prev, assistantTurn]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          content: res.answer,
+          intent: res.intent,
+          used_cross_blog: res.used_cross_blog,
+          sources: res.sources,
+          follow_ups: res.follow_ups,
+        },
+      ]);
     } catch (err) {
       const errMsg =
         err instanceof Error
@@ -121,24 +134,23 @@ export const BlogAIChatbot: React.FC<{
 
   return (
     <>
-      {/* Inline Compact Callout Card inside Article */}
-      <div className="mt-8 rounded-3xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-cyan-500/5 to-emerald-500/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-600 text-white shadow-lg">
-            <FiCpu className="h-5 w-5" />
+      {/* Sleek Compact Inline Callout Card */}
+      <div className="mt-10 rounded-2xl border border-violet-500/25 bg-gradient-to-r from-violet-500/[0.08] via-cyan-500/[0.05] to-emerald-500/[0.08] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-600 text-white shadow-md">
+            <FiCpu className="h-4 w-4" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                Ask AI About This Article
+              <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                Have questions on this article?
               </h3>
-              <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[10px] text-violet-700 dark:text-violet-300">
-                LangGraph · Qdrant RAG
+              <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] text-violet-700 dark:text-violet-300">
+                LangGraph · Qdrant
               </span>
             </div>
-            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-white/65">
-              Ask questions, request code walkthroughs, or quiz yourself—powered
-              by semantic vector search over Rezi&apos;s knowledge base.
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-white/60">
+              Get crisp, cited answers or code walkthroughs from Rezi&apos;s AI.
             </p>
           </div>
         </div>
@@ -146,10 +158,10 @@ export const BlogAIChatbot: React.FC<{
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg hover:opacity-95 active:scale-95 transition-all"
+          className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-4 py-2 text-xs font-semibold text-white shadow-md hover:opacity-95 active:scale-95 transition-all"
         >
-          <FiZap className="h-4 w-4" />
-          Open AI Assistant
+          <FiZap className="h-3.5 w-3.5" />
+          Ask AI
         </button>
       </div>
 
@@ -163,244 +175,282 @@ export const BlogAIChatbot: React.FC<{
           whileTap={{ scale: 0.95 }}
           onClick={() => setOpen(true)}
           aria-label="Open AI Blog Assistant"
-          className="fixed bottom-5 right-5 z-[5200] inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_12px_36px_rgba(124,58,237,0.45)]"
+          className="fixed bottom-5 right-5 z-[5200] inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_12px_36px_rgba(124,58,237,0.45)]"
         >
-          <span className="relative flex h-2.5 w-2.5">
+          <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-80" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-300" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-300" />
           </span>
           <FiCpu className="h-4 w-4" />
-          <span className="hidden sm:inline">Ask AI</span>
+          <span>Ask AI</span>
         </motion.button>
       )}
 
-      {/* Slide-Over AI Chat Drawer */}
+      {/* Compact Floating Pop-up Chat Widget (Expandable!) */}
       <AnimatePresence>
         {open && (
           <motion.div
             role="dialog"
-            aria-modal="true"
+            aria-modal="false"
             aria-label="Blog AI Assistant"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-[7600] flex justify-end bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm"
+            initial={{ opacity: 0, y: 24, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            className={`fixed z-[7600] flex flex-col overflow-hidden rounded-3xl border border-slate-200 dark:border-white/15 bg-white/95 dark:bg-[#090b16]/95 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.35)] dark:shadow-[0_24px_90px_rgba(0,0,0,0.85)] transition-[width,height] duration-300 ${
+              expanded
+                ? "bottom-4 right-4 left-4 sm:left-auto sm:w-[540px] h-[82vh] max-h-[760px]"
+                : "bottom-4 right-4 left-4 sm:left-auto sm:w-[400px] h-[510px] max-h-[74vh]"
+            }`}
           >
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 360, damping: 34 }}
-              onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-full max-w-lg flex-col border-l border-slate-200 dark:border-white/12 bg-white dark:bg-[#080914] shadow-2xl"
-            >
-              {/* Drawer Header */}
-              <div className="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 px-5 py-4">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-600 text-white">
-                    <FiCpu className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
-                      Rezi&apos;s AI Knowledge Guide
-                    </h2>
-                    <p className="font-mono text-[10px] text-slate-500 dark:text-white/50 truncate">
-                      LangChain · LangGraph · Qdrant Vector DB
-                    </p>
-                  </div>
+            {/* Compact Widget Header */}
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 px-4 py-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-600 text-white">
+                  <FiCpu className="h-4 w-4" />
                 </div>
+                <div className="min-w-0">
+                  <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white truncate">
+                    Ask Rezi&apos;s AI
+                  </h2>
+                  <p className="font-mono text-[9.5px] text-slate-500 dark:text-white/45 truncate">
+                    LangGraph · Qdrant RAG
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1">
+                {/* Quick / Deep Answer Length Switch */}
+                <div
+                  role="group"
+                  aria-label="Response depth"
+                  className="inline-flex items-center rounded-full border border-slate-200 dark:border-white/12 bg-slate-100 dark:bg-white/[0.04] p-0.5 text-[10px] font-mono"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setMode("concise")}
+                    className={`rounded-full px-2 py-0.5 transition-colors ${
+                      mode === "concise"
+                        ? "bg-violet-600 text-white font-semibold"
+                        : "text-slate-500 dark:text-white/55 hover:text-slate-900 dark:hover:text-white"
+                    }`}
+                  >
+                    Quick
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMode("detailed")}
+                    className={`rounded-full px-2 py-0.5 transition-colors ${
+                      mode === "detailed"
+                        ? "bg-violet-600 text-white font-semibold"
+                        : "text-slate-500 dark:text-white/55 hover:text-slate-900 dark:hover:text-white"
+                    }`}
+                  >
+                    Deep
+                  </button>
+                </div>
+
+                {messages.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setMessages([])}
+                    title="Reset chat"
+                    aria-label="Reset chat"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-500 dark:text-white/55 hover:bg-slate-100 dark:hover:bg-white/10"
+                  >
+                    <FiRotateCcw className="h-3.5 w-3.5" />
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setExpanded((v) => !v)}
+                  title={expanded ? "Compact view" : "Expand view"}
+                  aria-label={expanded ? "Compact view" : "Expand view"}
+                  className="hidden sm:inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-500 dark:text-white/55 hover:bg-slate-100 dark:hover:bg-white/10"
+                >
+                  {expanded ? (
+                    <FiMinimize2 className="h-3.5 w-3.5" />
+                  ) : (
+                    <FiMaximize2 className="h-3.5 w-3.5" />
+                  )}
+                </button>
 
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close AI Assistant"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 dark:border-white/15 text-slate-600 dark:text-white/75 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-500 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/10"
                 >
                   <FiX className="h-4 w-4" />
                 </button>
               </div>
+            </div>
 
-              {/* Messages Feed */}
-              <div
-                ref={scrollRef}
-                className="flex-1 overflow-y-auto px-4 sm:px-5 py-5 space-y-4"
-              >
-                {messages.length === 0 && (
-                  <div className="space-y-4">
-                    <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.03] p-4">
-                      <p className="text-xs font-mono text-violet-600 dark:text-violet-300 uppercase tracking-wider">
-                        Scoped to Current Article
-                      </p>
-                      <p className="mt-1 font-display text-sm font-bold text-slate-900 dark:text-white">
+            {/* Messages Area */}
+            <div
+              ref={scrollRef}
+              className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3"
+            >
+              {messages.length === 0 && (
+                <div className="space-y-3">
+                  <div className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] p-3.5">
+                    <p className="text-[11px] text-slate-600 dark:text-white/70 leading-relaxed">
+                      Ask anything about{" "}
+                      <strong className="text-slate-900 dark:text-white">
                         {postTitle}
-                      </p>
-                      <p className="mt-1.5 text-xs text-slate-600 dark:text-white/65 leading-relaxed">
-                        Ask anything in English, Georgian, or Spanish. My
-                        LangGraph workflow rewrites your query, searches Qdrant
-                        vectors, and expands across Rezi&apos;s full blog when
-                        helpful.
-                      </p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                        Try asking:
-                      </p>
-                      {STARTER_PROMPTS.map((prompt) => (
-                        <button
-                          key={prompt}
-                          type="button"
-                          onClick={() => sendQuestion(prompt)}
-                          className="w-full text-left rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-3.5 py-2.5 text-xs text-slate-700 dark:text-white/85 hover:border-violet-500/50 hover:bg-violet-500/5 transition-colors"
-                        >
-                          {prompt}
-                        </button>
-                      ))}
-                    </div>
+                      </strong>{" "}
+                      in EN, KA, or ES. Defaults to crisp <strong>Quick</strong>{" "}
+                      answers—toggle <strong>Deep</strong> anytime.
+                    </p>
                   </div>
-                )}
 
-                {messages.map((msg) => {
-                  const isUser = msg.role === "user";
-                  const sourcesOpen = Boolean(expandedSources[msg.id]);
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {STARTER_PROMPTS.map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => sendQuestion(prompt)}
+                        className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-3 py-2 text-left text-[11px] font-medium text-slate-700 dark:text-white/80 hover:border-violet-500/50 hover:bg-violet-500/5 transition-colors"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-                  return (
+              {messages.map((msg) => {
+                const isUser = msg.role === "user";
+                const sourcesOpen = Boolean(expandedSources[msg.id]);
+
+                return (
+                  <div
+                    key={msg.id}
+                    className={`flex flex-col ${
+                      isUser ? "items-end" : "items-start"
+                    }`}
+                  >
                     <div
-                      key={msg.id}
-                      className={`flex flex-col ${
-                        isUser ? "items-end" : "items-start"
+                      className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 ${
+                        isUser
+                          ? "bg-gradient-to-r from-violet-600 to-cyan-600 text-white text-xs sm:text-[13px]"
+                          : msg.error
+                          ? "border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 text-xs"
+                          : "border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian-100 text-slate-800 dark:text-white/90"
                       }`}
                     >
-                      <div
-                        className={`max-w-[92%] rounded-2xl px-4 py-3 text-sm ${
-                          isUser
-                            ? "bg-gradient-to-r from-violet-600 to-cyan-600 text-white"
-                            : msg.error
-                            ? "border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 text-xs"
-                            : "border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian-100 text-slate-800 dark:text-white/90"
-                        }`}
-                      >
-                        {isUser || msg.error ? (
-                          <p className="whitespace-pre-wrap leading-relaxed">
-                            {msg.content}
-                          </p>
-                        ) : (
-                          <div className="text-xs sm:text-sm [&>div>p]:my-2 [&>div>p]:text-xs sm:[&>div>p]:text-sm">
-                            <MarkdownRenderer content={msg.content} />
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Retrieved Qdrant Vector Sources Accordion */}
-                      {!isUser && msg.sources && msg.sources.length > 0 && (
-                        <div className="mt-2 w-full max-w-[92%]">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedSources((prev) => ({
-                                ...prev,
-                                [msg.id]: !prev[msg.id],
-                              }))
-                            }
-                            className="inline-flex items-center gap-1.5 font-mono text-[10px] text-slate-500 dark:text-white/50 hover:text-violet-600 dark:hover:text-violet-300"
-                          >
-                            <FiDatabase className="h-3 w-3 text-cyan-500" />
-                            <span>
-                              {msg.sources.length} Qdrant chunks
-                              {msg.used_cross_blog ? " (cross-blog)" : ""}
-                              {msg.intent ? ` · ${msg.intent}` : ""}
-                            </span>
-                            {sourcesOpen ? (
-                              <FiChevronUp className="h-3 w-3" />
-                            ) : (
-                              <FiChevronDown className="h-3 w-3" />
-                            )}
-                          </button>
-
-                          {sourcesOpen && (
-                            <div className="mt-2 space-y-1.5">
-                              {msg.sources.map((src, i) => (
-                                <div
-                                  key={`${msg.id}-src-${i}`}
-                                  className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.025] p-2.5 text-[11px]"
-                                >
-                                  <div className="flex items-center justify-between gap-2 font-mono">
-                                    <Link
-                                      href={`/blog/${src.slug}`}
-                                      onClick={() => setOpen(false)}
-                                      className="font-semibold text-violet-700 dark:text-violet-300 truncate hover:underline"
-                                    >
-                                      {src.section || src.title}
-                                    </Link>
-                                    <span className="shrink-0 text-emerald-600 dark:text-emerald-400">
-                                      {Math.round(src.score * 100)}%
-                                    </span>
-                                  </div>
-                                  <p className="mt-1 text-slate-500 dark:text-white/55 line-clamp-2">
-                                    {src.snippet}...
-                                  </p>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </div>
+                      {isUser || msg.error ? (
+                        <p className="whitespace-pre-wrap leading-relaxed">
+                          {msg.content}
+                        </p>
+                      ) : (
+                        <MarkdownRenderer content={msg.content} compact />
                       )}
+                    </div>
 
-                      {/* Smart LangGraph Follow-up Chips */}
-                      {!isUser &&
-                        msg.follow_ups &&
-                        msg.follow_ups.length > 0 && (
-                          <div className="mt-2.5 flex flex-wrap gap-1.5 max-w-[92%]">
-                            {msg.follow_ups.map((q) => (
-                              <button
-                                key={q}
-                                type="button"
-                                onClick={() => sendQuestion(q)}
-                                className="rounded-full border border-violet-500/30 bg-violet-500/8 px-3 py-1 text-[11px] text-violet-700 dark:text-violet-200 hover:bg-violet-500/15 transition-colors text-left"
+                    {/* Compact Qdrant Sources Accordion */}
+                    {!isUser && msg.sources && msg.sources.length > 0 && (
+                      <div className="mt-1.5 w-full max-w-[92%]">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedSources((prev) => ({
+                              ...prev,
+                              [msg.id]: !prev[msg.id],
+                            }))
+                          }
+                          className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-500 dark:text-white/45 hover:text-violet-600 dark:hover:text-violet-300"
+                        >
+                          <FiDatabase className="h-3 w-3 text-cyan-500" />
+                          <span>
+                            {msg.sources.length} vector sources
+                            {msg.used_cross_blog ? " · cross-blog" : ""}
+                          </span>
+                          {sourcesOpen ? (
+                            <FiChevronUp className="h-3 w-3" />
+                          ) : (
+                            <FiChevronDown className="h-3 w-3" />
+                          )}
+                        </button>
+
+                        {sourcesOpen && (
+                          <div className="mt-1.5 space-y-1">
+                            {msg.sources.map((src, i) => (
+                              <div
+                                key={`${msg.id}-src-${i}`}
+                                className="rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] px-2.5 py-2 text-[10.5px]"
                               >
-                                {q}
-                              </button>
+                                <div className="flex items-center justify-between gap-2 font-mono">
+                                  <Link
+                                    href={`/blog/${src.slug}`}
+                                    onClick={() => setOpen(false)}
+                                    className="font-semibold text-violet-700 dark:text-violet-300 truncate hover:underline"
+                                  >
+                                    {src.section || src.title}
+                                  </Link>
+                                  <span className="shrink-0 text-emerald-600 dark:text-emerald-400">
+                                    {Math.round(src.score * 100)}%
+                                  </span>
+                                </div>
+                              </div>
                             ))}
                           </div>
                         )}
-                    </div>
-                  );
-                })}
+                      </div>
+                    )}
 
-                {thinking && (
-                  <div className="flex items-center gap-2.5 rounded-2xl border border-violet-500/25 bg-violet-500/10 px-4 py-3 text-xs font-mono text-violet-700 dark:text-violet-200 w-fit">
-                    <span className="h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
-                    <span>LangGraph querying Qdrant vectors...</span>
+                    {/* Compact Follow-up Chips */}
+                    {!isUser && msg.follow_ups && msg.follow_ups.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-1 max-w-[92%]">
+                        {msg.follow_ups.slice(0, 2).map((q) => (
+                          <button
+                            key={q}
+                            type="button"
+                            onClick={() => sendQuestion(q)}
+                            className="rounded-full border border-violet-500/25 bg-violet-500/[0.07] px-2.5 py-1 text-[10.5px] text-violet-700 dark:text-violet-200 hover:bg-violet-500/15 transition-colors text-left"
+                          >
+                            {q}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
+                );
+              })}
 
-              {/* Chat Input */}
-              <form
-                onSubmit={handleSubmit}
-                className="border-t border-slate-200 dark:border-white/10 p-3.5 sm:p-4 bg-white dark:bg-[#080914]"
-              >
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    disabled={thinking}
-                    placeholder="Ask anything about this post..."
-                    className="flex-1 rounded-full border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-obsidian-100 px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-violet-500"
-                  />
-                  <button
-                    type="submit"
-                    disabled={thinking || !input.trim()}
-                    aria-label="Send question"
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md hover:opacity-95 disabled:opacity-45 transition-opacity"
-                  >
-                    <FiSend className="h-4 w-4" />
-                  </button>
+              {thinking && (
+                <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-3 py-1.5 text-[11px] font-mono text-violet-700 dark:text-violet-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
+                  <span>Searching Qdrant...</span>
                 </div>
-              </form>
-            </motion.div>
+              )}
+            </div>
+
+            {/* Compact Input */}
+            <form
+              onSubmit={handleSubmit}
+              className="border-t border-slate-200 dark:border-white/10 p-3 bg-white dark:bg-[#090b16]"
+            >
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  disabled={thinking}
+                  placeholder="Ask a quick question..."
+                  className="flex-1 rounded-full border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-obsidian-100 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-violet-500"
+                />
+                <button
+                  type="submit"
+                  disabled={thinking || !input.trim()}
+                  aria-label="Send question"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md hover:opacity-95 disabled:opacity-45 transition-opacity"
+                >
+                  <FiSend className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </form>
           </motion.div>
         )}
       </AnimatePresence>

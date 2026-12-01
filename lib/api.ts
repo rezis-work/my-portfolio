@@ -361,6 +361,7 @@ export async function chatWithBlogAi(payload: {
   slug: string;
   post_title: string;
   question: string;
+  mode?: "concise" | "detailed";
   history: { role: "user" | "assistant"; content: string }[];
 }): Promise<BlogAiResponse> {
   if (!AI_BASE_URL) {
