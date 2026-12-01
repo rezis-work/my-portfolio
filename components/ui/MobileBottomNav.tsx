@@ -81,7 +81,7 @@ export const MobileBottomNav: React.FC = () => {
               onClick={() => setActive(tab.id)}
               className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl px-3 py-1.5 min-w-[58px] transition-colors active:scale-95 ${
                 isActive
-                  ? "text-violet-700 dark:text-white"
+                  ? "text-emerald-700 dark:text-white"
                   : "text-slate-500 dark:text-white/55"
               }`}
             >
@@ -89,7 +89,7 @@ export const MobileBottomNav: React.FC = () => {
                 <motion.span
                   layoutId="mobile-bottom-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                  className="absolute inset-0 -z-10 rounded-xl bg-violet-500/15 dark:bg-gradient-to-tr dark:from-violet-500/30 dark:to-cyan-500/25 border border-violet-500/25 dark:border-white/15"
+                  className="absolute inset-0 -z-10 rounded-xl bg-emerald-500/15 dark:bg-gradient-to-tr dark:from-emerald-500/30 dark:to-teal-500/25 border border-emerald-500/30 dark:border-emerald-400/20"
                 />
               )}
               <Icon className="h-[18px] w-[18px]" />

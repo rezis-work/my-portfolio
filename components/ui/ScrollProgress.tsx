@@ -13,7 +13,7 @@ export const ScrollProgress: React.FC = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2.5px] origin-left z-[6000] will-change-transform bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400"
+      className="fixed top-0 left-0 right-0 h-[2.5px] origin-left z-[6000] will-change-transform bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-300"
     />
   );
 };

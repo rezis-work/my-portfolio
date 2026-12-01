@@ -67,7 +67,7 @@ const Grid = () => {
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText(CONTACT_EMAIL);
     setCopied(true);
-    const palette = ["#A855F7", "#06B6D4", "#10B981", "#F59E0B", "#EC4899"];
+    const palette = ["#10B981", "#14B8A6", "#A3E635", "#F59E0B", "#34D399"];
     const dots: ConfettiDot[] = Array.from({ length: 18 }, (_, i) => ({
       id: Date.now() + i,
       color: palette[i % palette.length],
@@ -80,15 +80,15 @@ const Grid = () => {
   };
 
   const pipeStyles = [
-    "border-cyan-500/35 bg-cyan-500/10 text-cyan-700 dark:text-cyan-200",
-    "border-violet-500/35 bg-violet-500/10 text-violet-700 dark:text-violet-200",
+    "border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-200",
     "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200",
+    "border-lime-500/35 bg-lime-500/10 text-lime-700 dark:text-lime-200",
   ];
 
   return (
     <section id="about" className="relative py-20 sm:py-24 scroll-mt-24">
       <div className="mb-12 sm:mb-14 text-center">
-        <span className="inline-block font-mono text-xs uppercase tracking-[0.25em] text-violet-600 dark:text-violet-300/90 mb-3">
+        <span className="inline-block font-mono text-xs uppercase tracking-[0.25em] text-emerald-600 dark:text-emerald-300/90 mb-3">
           {t.bento.eyebrow}
         </span>
         <h2 className="heading">
@@ -101,11 +101,11 @@ const Grid = () => {
         {/* Card 1: End-to-End Architecture Pipeline */}
         <SpotlightCard
           enableTilt
-          spotlightColor="rgba(139, 92, 246, 0.2)"
+          spotlightColor="rgba(16, 185, 129, 0.2)"
           className="md:col-span-6 lg:col-span-7 min-h-[300px] p-6 sm:p-8 flex flex-col justify-between"
         >
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-[11px] font-mono text-violet-700 dark:text-violet-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-mono text-emerald-700 dark:text-emerald-200">
               <FiLayers className="h-3 w-3" />
               {t.bento.card1Badge}
             </span>
@@ -142,7 +142,7 @@ const Grid = () => {
                   duration: 2.6,
                   ease: "easeInOut",
                 }}
-                className="h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-cyan-500 to-violet-500"
+                className="h-full w-2/5 rounded-full bg-gradient-to-r from-transparent via-teal-400 to-emerald-500"
               />
             </div>
           </div>
@@ -169,8 +169,8 @@ const Grid = () => {
             <div className="absolute h-32 w-32 rounded-full border border-cyan-500/25 animate-[spin_22s_linear_infinite]">
               <span className="absolute -top-1 left-1/2 h-2 w-2 rounded-full bg-cyan-500" />
             </div>
-            <div className="absolute h-20 w-20 rounded-full border border-violet-500/35 animate-[spin_14s_linear_infinite_reverse]">
-              <span className="absolute -bottom-1 left-1/2 h-2 w-2 rounded-full bg-violet-500" />
+            <div className="absolute h-20 w-20 rounded-full border border-emerald-500/35 animate-[spin_14s_linear_infinite_reverse]">
+              <span className="absolute -bottom-1 left-1/2 h-2 w-2 rounded-full bg-emerald-400" />
             </div>
             <div className="relative z-10 flex items-center justify-center rounded-full h-12 w-12 border border-slate-300 dark:border-white/20 bg-white dark:bg-obsidian-200 shadow-md">
               <span className="font-mono text-[10px] font-bold text-cyan-700 dark:text-cyan-200">
@@ -228,7 +228,7 @@ const Grid = () => {
               ].map((tech, i) => (
                 <span
                   key={`f-${i}`}
-                  className="rounded-xl border border-violet-500/20 bg-violet-500/[0.08] px-3.5 py-2 text-xs font-mono text-violet-800 dark:text-violet-100/90 whitespace-nowrap"
+                  className="rounded-xl border border-emerald-500/20 bg-emerald-500/[0.08] px-3.5 py-2 text-xs font-mono text-emerald-800 dark:text-emerald-100/90 whitespace-nowrap"
                 >
                   {tech}
                 </span>
@@ -293,7 +293,7 @@ const Grid = () => {
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-x-auto rounded-2xl border border-slate-800 bg-[#0b0d18] p-4 font-mono text-[11px] sm:text-xs leading-relaxed text-violet-100"
+            className="overflow-x-auto rounded-2xl border border-emerald-950/80 bg-[#060f0c] p-4 font-mono text-[11px] sm:text-xs leading-relaxed text-emerald-100"
           >
             <code>{codeTab === "rust" ? RUST_SNIPPET : TS_SNIPPET}</code>
           </motion.pre>
@@ -302,11 +302,11 @@ const Grid = () => {
         {/* Card 5: Mentorship & Engineering Leadership */}
         <SpotlightCard
           enableTilt
-          spotlightColor="rgba(236, 72, 153, 0.18)"
+          spotlightColor="rgba(163, 230, 53, 0.16)"
           className="md:col-span-3 lg:col-span-7 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
         >
           <div className="max-w-md">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-3 py-1 text-[11px] font-mono text-fuchsia-700 dark:text-fuchsia-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-lime-500/35 bg-lime-500/10 px-3 py-1 text-[11px] font-mono text-lime-700 dark:text-lime-200">
               <FiUsers className="h-3 w-3" />
               {t.bento.card5Badge}
             </span>
@@ -325,7 +325,7 @@ const Grid = () => {
                 whileInView={{ height: `${h}%` }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.65, delay: i * 0.08 }}
-                className="w-4 rounded-t-md bg-gradient-to-t from-violet-600 via-fuchsia-500 to-cyan-400"
+                className="w-4 rounded-t-md bg-gradient-to-t from-emerald-600 via-teal-400 to-lime-300"
               />
             ))}
           </div>
@@ -333,12 +333,12 @@ const Grid = () => {
 
         {/* Card 6: Interactive Email Copy CTA with Particle Burst */}
         <SpotlightCard
-          spotlightColor="rgba(168, 85, 247, 0.25)"
+          spotlightColor="rgba(16, 185, 129, 0.24)"
           className="md:col-span-3 lg:col-span-5 p-6 sm:p-8 flex flex-col items-center justify-center text-center relative overflow-hidden"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet-600/15 via-fuchsia-600/10 to-cyan-500/15"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-emerald-600/15 via-teal-500/10 to-lime-400/10"
           />
           <div className="relative z-10 flex flex-col items-center">
             <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
@@ -379,7 +379,7 @@ const Grid = () => {
                   </>
                 ) : (
                   <>
-                    <FiCopy className="h-4 w-4 text-violet-300" />
+                    <FiCopy className="h-4 w-4 text-emerald-300" />
                     <span>{t.bento.copyEmail}</span>
                   </>
                 )}

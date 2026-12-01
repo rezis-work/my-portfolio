@@ -42,7 +42,7 @@ export default function LoginPage() {
           transition={{ duration: 0.4 }}
           className="w-full max-w-md rounded-3xl surface-card p-6 sm:p-8"
         >
-          <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-violet-600 dark:text-violet-300">
+          <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-300">
             Rezi.dev Portal
           </span>
           <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
@@ -82,7 +82,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-violet-500"
+                  className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500"
                 />
               </div>
             </div>
@@ -100,7 +100,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-violet-500"
+                  className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500"
                 />
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-600 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:opacity-95 disabled:opacity-60 transition-opacity"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:opacity-95 disabled:opacity-60 transition-opacity"
             >
               <span>{submitting ? "Signing in..." : "Sign In"}</span>
               <FiArrowRight className="h-4 w-4" />
@@ -119,7 +119,7 @@ export default function LoginPage() {
             New here?{" "}
             <Link
               href="/auth/register"
-              className="font-semibold text-violet-600 dark:text-violet-300 hover:underline"
+              className="font-semibold text-emerald-600 dark:text-emerald-300 hover:underline"
             >
               Create a Client or Student account
             </Link>

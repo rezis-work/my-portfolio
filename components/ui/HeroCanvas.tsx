@@ -13,17 +13,17 @@ interface Particle {
 }
 
 const DARK_COLORS = [
-  "139, 92, 246",
-  "6, 182, 212",
   "16, 185, 129",
-  "203, 172, 249",
+  "52, 211, 153",
+  "20, 184, 166",
+  "163, 230, 53",
 ];
 
 const LIGHT_COLORS = [
-  "109, 40, 217",
-  "8, 145, 178",
   "5, 150, 105",
-  "79, 70, 229",
+  "4, 120, 87",
+  "13, 148, 136",
+  "101, 163, 13",
 ];
 
 export const HeroCanvas: React.FC = () => {
@@ -178,8 +178,8 @@ export const HeroCanvas: React.FC = () => {
           if (distSq < 25600) {
             const opacity = (1 - Math.sqrt(distSq) / 160) * 0.3;
             ctx.strokeStyle = isLightRef.current
-              ? `rgba(109, 40, 217, ${opacity})`
-              : `rgba(167, 139, 250, ${opacity})`;
+              ? `rgba(5, 150, 105, ${opacity})`
+              : `rgba(52, 211, 153, ${opacity})`;
             ctx.lineWidth = 0.85;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);

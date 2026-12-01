@@ -193,7 +193,7 @@ export default function BlogPostPage() {
       <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-white/55 hover:text-violet-600 dark:hover:text-violet-300 mb-6"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-white/55 hover:text-emerald-600 dark:hover:text-emerald-300 mb-6"
         >
           <FiArrowLeft className="h-3.5 w-3.5" />
           Back to Knowledge Blog
@@ -206,7 +206,7 @@ export default function BlogPostPage() {
             <h1 className="font-display text-2xl font-bold">Article not found</h1>
             <Link
               href="/blog"
-              className="mt-4 inline-block text-sm text-violet-500 underline"
+              className="mt-4 inline-block text-sm text-emerald-500 underline"
             >
               Return to all posts
             </Link>
@@ -219,7 +219,7 @@ export default function BlogPostPage() {
                 {/* Editorial Header */}
                 <header>
                   <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-                    <span className="rounded-full bg-violet-500/15 border border-violet-500/30 px-3 py-0.5 font-semibold text-violet-700 dark:text-violet-300">
+                    <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
                       {post.category}
                     </span>
                     {formattedDate && (
@@ -260,7 +260,7 @@ export default function BlogPostPage() {
                   {/* Author + Engagement Bar */}
                   <div className="mt-7 py-4 border-y border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-cyan-600 font-display text-xs font-bold text-white">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 font-display text-xs font-bold text-white">
                         RK
                       </div>
                       <div className="leading-tight">
@@ -298,8 +298,8 @@ export default function BlogPostPage() {
                         onClick={handleToggleBookmark}
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                           bookmarked
-                            ? "border-violet-500/50 bg-violet-500/15 text-violet-700 dark:text-violet-300"
-                            : "border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-white/80 hover:border-violet-400/50"
+                            ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                            : "border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-white/80 hover:border-emerald-400/50"
                         }`}
                       >
                         <FiBookmark className="h-3.5 w-3.5" />
@@ -354,7 +354,7 @@ export default function BlogPostPage() {
               {/* Comments Section */}
               <section className="mt-8 rounded-3xl surface-card p-6 sm:p-8">
                 <h2 className="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white">
-                  <FiMessageSquare className="h-4 w-4 text-violet-500" />
+                  <FiMessageSquare className="h-4 w-4 text-emerald-500" />
                   Discussion ({comments.length})
                 </h2>
 
@@ -368,11 +368,11 @@ export default function BlogPostPage() {
                       value={commentBody}
                       onChange={(e) => setCommentBody(e.target.value)}
                       placeholder="Share a question, architectural take, or feedback..."
-                      className="w-full rounded-2xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 p-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                      className="w-full rounded-2xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 p-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                     />
                     <button
                       type="submit"
-                      className="self-end inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-5 py-2 text-xs font-semibold text-white hover:opacity-95"
+                      className="self-end inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2 text-xs font-semibold text-white hover:opacity-95"
                     >
                       <FiSend className="h-3.5 w-3.5" />
                       Post Comment
@@ -382,14 +382,14 @@ export default function BlogPostPage() {
                   <p className="mt-3 text-xs text-slate-600 dark:text-white/60">
                     <Link
                       href="/auth/login"
-                      className="font-semibold text-violet-600 dark:text-violet-300 underline"
+                      className="font-semibold text-emerald-600 dark:text-emerald-300 underline"
                     >
                       Sign in
                     </Link>{" "}
                     or{" "}
                     <Link
                       href="/auth/register"
-                      className="font-semibold text-violet-600 dark:text-violet-300 underline"
+                      className="font-semibold text-emerald-600 dark:text-emerald-300 underline"
                     >
                       register as a Student / Client
                     </Link>{" "}
@@ -406,7 +406,7 @@ export default function BlogPostPage() {
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-semibold text-slate-900 dark:text-white">
                           {c.author_name}{" "}
-                          <span className="ml-1 rounded-full bg-violet-500/15 px-2 py-0.5 font-mono text-[10px] uppercase text-violet-700 dark:text-violet-300">
+                          <span className="ml-1 rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] uppercase text-emerald-700 dark:text-emerald-300">
                             {c.author_role}
                           </span>
                         </span>
@@ -428,7 +428,7 @@ export default function BlogPostPage() {
               {headings.length > 0 && (
                 <div className="rounded-3xl surface-card p-5">
                   <h2 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 dark:text-white/50 mb-3.5">
-                    <FiList className="h-3.5 w-3.5 text-violet-500" />
+                    <FiList className="h-3.5 w-3.5 text-emerald-500" />
                     On This Page
                   </h2>
                   <nav aria-label="Table of contents" className="space-y-1">
@@ -442,7 +442,7 @@ export default function BlogPostPage() {
                             h.level === 3 ? "pl-5 pr-2" : "px-2.5"
                           } ${
                             isActive
-                              ? "bg-violet-500/12 font-semibold text-violet-700 dark:text-violet-200 border-l-2 border-violet-500"
+                              ? "bg-emerald-500/12 font-semibold text-emerald-700 dark:text-emerald-200 border-l-2 border-emerald-500"
                               : "text-slate-600 dark:text-white/60 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04]"
                           }`}
                         >
@@ -455,7 +455,7 @@ export default function BlogPostPage() {
               )}
 
               <div className="rounded-3xl surface-card p-5 space-y-3">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-300">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal-600 dark:text-teal-300">
                   Interactive Reader
                 </p>
                 <p className="text-xs text-slate-600 dark:text-white/65 leading-relaxed">
@@ -465,7 +465,7 @@ export default function BlogPostPage() {
                 <button
                   type="button"
                   onClick={() => setOpenAiTick((n) => n + 1)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md hover:opacity-95"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md hover:opacity-95"
                 >
                   <FiCpu className="h-3.5 w-3.5" />
                   Ask AI About This Post

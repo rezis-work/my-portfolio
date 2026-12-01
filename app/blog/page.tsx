@@ -90,7 +90,7 @@ export default function BlogPage() {
         {/* Hero Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.24em] text-violet-600 dark:text-violet-300">
+            <span className="inline-block font-mono text-xs uppercase tracking-[0.24em] text-emerald-600 dark:text-emerald-300">
               Engineering Notes &amp; Deep Dives
             </span>
             <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -105,7 +105,7 @@ export default function BlogPage() {
           {user?.role === "admin" && (
             <Link
               href="/admin"
-              className="inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg hover:opacity-95"
+              className="inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg hover:opacity-95"
             >
               <FiEdit3 className="h-4 w-4" />
               Write New Post
@@ -133,7 +133,7 @@ export default function BlogPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search Rust, TypeScript, animations..."
-              className="w-full rounded-full border border-slate-300 dark:border-white/12 bg-white dark:bg-obsidian-100 pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+              className="w-full rounded-full border border-slate-300 dark:border-white/12 bg-white dark:bg-obsidian-100 pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
             />
           </div>
 
@@ -146,7 +146,7 @@ export default function BlogPage() {
                   onClick={() => setCategory(cat)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                     category === cat
-                      ? "bg-gradient-to-r from-violet-600 to-cyan-600 text-white"
+                      ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white"
                       : "border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] text-slate-600 dark:text-white/70 hover:text-slate-950 dark:hover:text-white"
                   }`}
                 >
@@ -181,11 +181,11 @@ export default function BlogPage() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="group rounded-3xl surface-card p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-violet-500/40"
+                className="group rounded-3xl surface-card p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-emerald-500/40"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                    <span className="rounded-full bg-violet-500/12 border border-violet-500/25 px-3 py-0.5 text-violet-700 dark:text-violet-300">
+                    <span className="rounded-full bg-emerald-500/12 border border-emerald-500/25 px-3 py-0.5 text-emerald-700 dark:text-emerald-300">
                       {post.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-slate-500 dark:text-white/50">
@@ -195,7 +195,7 @@ export default function BlogPage() {
                   </div>
 
                   <Link href={`/blog/${post.slug}`} className="block mt-4">
-                    <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors leading-snug">
+                    <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors leading-snug">
                       {post.title}
                     </h2>
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-white/65 line-clamp-3">
@@ -229,7 +229,7 @@ export default function BlogPage() {
 
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 font-semibold text-violet-600 dark:text-violet-300 hover:underline"
+                    className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-300 hover:underline"
                   >
                     Read Article
                     <FiArrowUpRight className="h-3.5 w-3.5" />

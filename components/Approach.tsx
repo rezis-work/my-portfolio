@@ -39,7 +39,7 @@ const Approach = () => {
                   setActiveIdx(isOpen ? null : idx);
                 }
               }}
-              className="group relative min-h-[300px] sm:min-h-[360px] overflow-hidden rounded-3xl surface-card p-6 sm:p-8 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:border-violet-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="group relative min-h-[300px] sm:min-h-[360px] overflow-hidden rounded-3xl surface-card p-6 sm:p-8 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:border-emerald-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <div
                 aria-hidden="true"
@@ -50,7 +50,7 @@ const Approach = () => {
 
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <div className="relative inline-flex overflow-hidden rounded-full p-[1.5px]">
-                  <span className="absolute inset-[-1000%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#A855F7_0%,#06B6D4_50%,#A855F7_100%)]" />
+                  <span className="absolute inset-[-1000%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#10B981_0%,#14B8A6_45%,#A3E635_75%,#10B981_100%)]" />
                   <span className="relative inline-flex items-center gap-2 rounded-full bg-slate-950 dark:bg-obsidian px-4 py-1.5 font-mono text-xs font-semibold text-white">
                     <span
                       className="h-2 w-2 rounded-full"

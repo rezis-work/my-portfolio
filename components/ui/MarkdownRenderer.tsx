@@ -259,7 +259,7 @@ function highlightCodeLine(line: string, lang: string): React.ReactNode[] {
     }
     if (CODE_KEYWORDS.has(tok)) {
       return (
-        <span key={idx} className="text-violet-300 font-medium">
+        <span key={idx} className="text-lime-300 font-medium">
           {tok}
         </span>
       );
@@ -295,7 +295,7 @@ const CodeBlock: React.FC<{
     <div
       className={`${
         compact ? "my-2.5 rounded-xl" : "my-6 rounded-2xl"
-      } overflow-hidden border border-slate-800/90 bg-[#0a0d18] shadow-[0_14px_40px_rgba(0,0,0,0.22)]`}
+      } overflow-hidden border border-emerald-950/90 bg-[#060f0c] shadow-[0_14px_40px_rgba(0,0,0,0.24)]`}
     >
       <div
         className={`flex items-center justify-between border-b border-white/[0.08] bg-white/[0.02] ${
@@ -370,7 +370,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={i}
-          className="rounded-md border border-violet-500/20 bg-violet-500/10 px-1.5 py-0.5 font-mono text-[0.86em] text-violet-700 dark:text-violet-300 break-words"
+          className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[0.86em] text-emerald-700 dark:text-emerald-300 break-words"
         >
           {part.slice(1, -1)}
         </code>
@@ -395,7 +395,7 @@ function renderInline(text: string): React.ReactNode[] {
               href={href}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
-              className="font-medium text-violet-600 dark:text-cyan-300 underline decoration-violet-500/40 underline-offset-4 hover:decoration-violet-500 transition-colors"
+              className="font-medium text-emerald-700 dark:text-teal-300 underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500 transition-colors"
             >
               {renderInline(label)}
             </a>
@@ -541,7 +541,7 @@ export const MarkdownRenderer: React.FC<{
             <a
               href={`#${id}`}
               aria-label={`Link to ${stripInlineMarkdown(raw)}`}
-              className="opacity-0 group-hover:opacity-100 text-violet-500 transition-opacity"
+              className="opacity-0 group-hover:opacity-100 text-emerald-500 transition-opacity"
             >
               <FiHash className="h-4 w-4" />
             </a>
@@ -670,8 +670,8 @@ export const MarkdownRenderer: React.FC<{
           key={`bq-${i}`}
           className={
             compact
-              ? "my-2.5 rounded-r-xl border-l-2 border-violet-500 bg-violet-500/[0.06] px-3 py-2 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"
-              : "my-6 rounded-2xl border border-violet-500/20 border-l-4 border-l-violet-500 bg-gradient-to-r from-violet-500/[0.08] via-cyan-500/[0.04] to-transparent px-5 py-4 text-sm sm:text-[15px] text-slate-700 dark:text-slate-200 leading-relaxed"
+              ? "my-2.5 rounded-r-xl border-l-2 border-emerald-500 bg-emerald-500/[0.06] px-3 py-2 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"
+              : "my-6 rounded-2xl border border-emerald-500/20 border-l-4 border-l-emerald-500 bg-gradient-to-r from-emerald-500/[0.08] via-teal-500/[0.04] to-transparent px-5 py-4 text-sm sm:text-[15px] text-slate-700 dark:text-slate-200 leading-relaxed"
           }
         >
           {quoteLines.map((ql, qIdx) =>
@@ -707,8 +707,8 @@ export const MarkdownRenderer: React.FC<{
               <span
                 className={`shrink-0 inline-flex items-center justify-center rounded-full font-mono font-semibold ${
                   compact
-                    ? "mt-0.5 h-4 w-4 text-[10px] bg-violet-500/15 text-violet-700 dark:text-violet-300"
-                    : "mt-1 h-6 w-6 text-[11px] bg-violet-500/12 border border-violet-500/25 text-violet-700 dark:text-violet-300"
+                    ? "mt-0.5 h-4 w-4 text-[10px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "mt-1 h-6 w-6 text-[11px] bg-emerald-500/12 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300"
                 }`}
               >
                 {idx + 1}
@@ -764,7 +764,7 @@ export const MarkdownRenderer: React.FC<{
                   aria-hidden="true"
                   className={`${
                     compact ? "mt-2 h-1.5 w-1.5" : "mt-2.5 h-1.5 w-1.5"
-                  } shrink-0 rounded-full bg-gradient-to-r from-violet-500 to-cyan-500`}
+                  } shrink-0 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400`}
                 />
                 <span className="flex-1 min-w-0">{renderInline(item)}</span>
               </li>

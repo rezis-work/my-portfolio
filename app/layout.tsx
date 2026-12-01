@@ -42,8 +42,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#05050A" },
-    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#040807" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F8F6" },
   ],
 };
 
@@ -179,7 +179,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${notoGeorgian.variable}`}
       suppressHydrationWarning
     >
-      <body className="font-sans antialiased selection:bg-violet-500/30 selection:text-violet-700 dark:selection:text-violet-200 overflow-x-hidden">
+      <body className="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-800 dark:selection:text-emerald-200 overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

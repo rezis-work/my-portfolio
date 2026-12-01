@@ -37,7 +37,7 @@ export const LanguageSwitcher: React.FC<{
               <motion.span
                 layoutId={`${layoutPrefix}-pill`}
                 transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 shadow-sm"
+                className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 shadow-sm"
               />
             )}
             {item.label}

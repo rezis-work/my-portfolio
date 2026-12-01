@@ -57,7 +57,7 @@ const Hero: React.FC<{ onOpenCommand?: () => void }> = ({ onOpenCommand }) => {
         className="pointer-events-none absolute inset-0 dark:opacity-100 opacity-75"
         style={{
           background:
-            "radial-gradient(ellipse 65% 45% at 50% 10%, rgba(139, 92, 246, 0.22), transparent 65%), radial-gradient(ellipse 40% 35% at 85% 35%, rgba(6, 182, 212, 0.14), transparent 70%), radial-gradient(ellipse 40% 35% at 15% 75%, rgba(16, 185, 129, 0.12), transparent 70%)",
+            "radial-gradient(ellipse 65% 45% at 50% 10%, rgba(16, 185, 129, 0.22), transparent 65%), radial-gradient(ellipse 40% 35% at 85% 35%, rgba(20, 184, 166, 0.14), transparent 70%), radial-gradient(ellipse 40% 35% at 15% 75%, rgba(163, 230, 53, 0.09), transparent 70%)",
         }}
       />
 
@@ -93,14 +93,14 @@ const Hero: React.FC<{ onOpenCommand?: () => void }> = ({ onOpenCommand }) => {
         >
           {t.hero.titleStart}{" "}
           <span className="relative inline-block">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-cyan-600 to-emerald-600 dark:from-violet-300 dark:via-cyan-200 dark:to-emerald-300">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-emerald-700 via-teal-600 to-lime-600 dark:from-emerald-300 dark:via-teal-200 dark:to-lime-200">
               {t.hero.titleHighlight}
             </span>
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.75, delay: 0.4 }}
-              className="absolute -bottom-1 left-0 right-0 h-[3px] origin-left rounded-full bg-gradient-to-r from-violet-500 via-cyan-400 to-emerald-400 opacity-85"
+              className="absolute -bottom-1 left-0 right-0 h-[3px] origin-left rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-300 opacity-85"
             />
           </span>{" "}
           {t.hero.titleEnd}
@@ -111,14 +111,14 @@ const Hero: React.FC<{ onOpenCommand?: () => void }> = ({ onOpenCommand }) => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.18 }}
-          className="mt-5 w-full sm:w-auto max-w-full min-w-0 flex items-center justify-center gap-2 rounded-2xl border border-violet-500/25 bg-white/90 dark:bg-obsidian-100/85 px-3.5 sm:px-4 py-2 shadow-sm overflow-hidden"
+          className="mt-5 w-full sm:w-auto max-w-full min-w-0 flex items-center justify-center gap-2 rounded-2xl border border-emerald-500/25 bg-white/90 dark:bg-obsidian-100/85 px-3.5 sm:px-4 py-2 shadow-sm overflow-hidden"
         >
           <SiTypescript className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" />
           <SiRust className="h-4 w-4 text-orange-600 dark:text-orange-400 shrink-0" />
           <span className="h-3.5 w-px bg-slate-300 dark:bg-white/15 shrink-0" />
           <TextScramble
             words={t.hero.scramble}
-            className="min-w-0 text-[11px] sm:text-sm text-violet-700 dark:text-violet-200 tracking-wide truncate"
+            className="min-w-0 text-[11px] sm:text-sm text-emerald-700 dark:text-emerald-200 tracking-wide truncate"
           />
         </motion.div>
 
@@ -156,13 +156,13 @@ const Hero: React.FC<{ onOpenCommand?: () => void }> = ({ onOpenCommand }) => {
           className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
         >
           <MagneticButton href="#enterprise" variant="primary">
-            <FiLayers className="h-4 w-4 text-cyan-300" />
+            <FiLayers className="h-4 w-4 text-emerald-300" />
             <span>{t.hero.ctaPrimary}</span>
             <FiArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
           </MagneticButton>
 
           <MagneticButton onClick={onOpenCommand} variant="secondary">
-            <FiCommand className="h-4 w-4 text-violet-600 dark:text-violet-300" />
+            <FiCommand className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
             <span>{t.hero.ctaCommand}</span>
             <kbd className="hidden sm:inline ml-1 rounded bg-slate-200 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-slate-700 dark:text-white/70">
               ⌘K
@@ -192,7 +192,7 @@ const Hero: React.FC<{ onOpenCommand?: () => void }> = ({ onOpenCommand }) => {
               <a
                 key={brand.name}
                 href={brand.href}
-                className="group flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white/90 dark:bg-white/[0.03] px-4 py-2 transition-all duration-200 hover:border-violet-400/50 dark:hover:border-white/25 hover:-translate-y-0.5 shadow-sm dark:shadow-none"
+                className="group flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/[0.08] bg-white/90 dark:bg-white/[0.03] px-4 py-2 transition-all duration-200 hover:border-emerald-500/50 dark:hover:border-emerald-400/30 hover:-translate-y-0.5 shadow-sm dark:shadow-none"
               >
                 <span
                   className="h-2 w-2 rounded-full transition-transform duration-200 group-hover:scale-125"
@@ -219,7 +219,7 @@ const Hero: React.FC<{ onOpenCommand?: () => void }> = ({ onOpenCommand }) => {
           {heroStats.map((stat, i) => (
             <div
               key={stat.label}
-              className="rounded-2xl surface-card px-3.5 py-4 transition-colors hover:border-violet-400/40"
+              className="rounded-2xl surface-card px-3.5 py-4 transition-colors hover:border-emerald-500/40"
             >
               <div className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                 <CountUp target={stat.value} suffix={stat.suffix} />

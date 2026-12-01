@@ -24,7 +24,7 @@ export const ReziLogo: React.FC<ReziLogoProps> = ({
       className={cn("group inline-flex items-center gap-2.5 select-none", className)}
     >
       <span
-        className="relative inline-flex items-center justify-center rounded-xl transition-shadow duration-300 group-hover:shadow-[0_0_24px_rgba(139,92,246,0.55)]"
+        className="relative inline-flex items-center justify-center rounded-xl transition-shadow duration-300 group-hover:shadow-[0_0_24px_rgba(16,185,129,0.52)]"
         style={{ width: size, height: size }}
       >
         <svg
@@ -45,9 +45,9 @@ export const ReziLogo: React.FC<ReziLogoProps> = ({
               y2="60"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#161933" />
-              <stop offset="55%" stopColor="#090A16" />
-              <stop offset="100%" stopColor="#05060D" />
+              <stop offset="0%" stopColor="#102920" />
+              <stop offset="55%" stopColor="#07130F" />
+              <stop offset="100%" stopColor="#040807" />
             </linearGradient>
             <linearGradient
               id={`ring-${uid}`}
@@ -57,9 +57,9 @@ export const ReziLogo: React.FC<ReziLogoProps> = ({
               y2="62"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#A855F7" />
-              <stop offset="50%" stopColor="#06B6D4" />
-              <stop offset="100%" stopColor="#10B981" />
+              <stop offset="0%" stopColor="#34D399" />
+              <stop offset="50%" stopColor="#14B8A6" />
+              <stop offset="100%" stopColor="#A3E635" />
             </linearGradient>
             <linearGradient
               id={`main-${uid}`}
@@ -70,8 +70,8 @@ export const ReziLogo: React.FC<ReziLogoProps> = ({
               gradientUnits="userSpaceOnUse"
             >
               <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="55%" stopColor="#E9D5FF" />
-              <stop offset="100%" stopColor="#BAE6FD" />
+              <stop offset="55%" stopColor="#D1FAE5" />
+              <stop offset="100%" stopColor="#CCFBF1" />
             </linearGradient>
             <linearGradient
               id={`leg-${uid}`}
@@ -81,9 +81,9 @@ export const ReziLogo: React.FC<ReziLogoProps> = ({
               y2="50"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#A855F7" />
-              <stop offset="50%" stopColor="#06B6D4" />
-              <stop offset="100%" stopColor="#10B981" />
+              <stop offset="0%" stopColor="#34D399" />
+              <stop offset="50%" stopColor="#14B8A6" />
+              <stop offset="100%" stopColor="#A3E635" />
             </linearGradient>
           </defs>
 
@@ -112,7 +112,7 @@ export const ReziLogo: React.FC<ReziLogoProps> = ({
             cx="47.5"
             cy="17.5"
             r="2.8"
-            fill="#10B981"
+            fill="#A3E635"
             className="animate-pulse"
           />
         </svg>
@@ -120,7 +120,7 @@ export const ReziLogo: React.FC<ReziLogoProps> = ({
 
       {showWordmark && (
         <span className="flex flex-col leading-none">
-          <span className="font-display text-sm font-bold tracking-[0.18em] text-slate-900 dark:text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-600 group-hover:via-cyan-600 group-hover:to-emerald-600 dark:group-hover:from-violet-200 dark:group-hover:via-cyan-200 dark:group-hover:to-emerald-200 transition-all">
+          <span className="font-display text-sm font-bold tracking-[0.18em] text-slate-900 dark:text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-emerald-600 group-hover:via-teal-600 group-hover:to-lime-600 dark:group-hover:from-emerald-300 dark:group-hover:via-teal-200 dark:group-hover:to-lime-200 transition-all">
             REZI
           </span>
           <span className="mt-0.5 font-mono text-[9px] tracking-[0.22em] text-slate-500 dark:text-white/45 uppercase">

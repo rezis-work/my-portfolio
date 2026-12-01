@@ -14,7 +14,7 @@ interface SpotlightCardProps {
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className,
-  spotlightColor = "rgba(139, 92, 246, 0.18)",
+  spotlightColor = "rgba(16, 185, 129, 0.17)",
   enableTilt = false,
   onClick,
 }) => {
@@ -76,7 +76,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
           : undefined
       }
       className={cn(
-        "relative overflow-hidden rounded-3xl surface-card transition-colors duration-300 hover:border-violet-500/30 dark:hover:border-white/[0.18]",
+        "relative overflow-hidden rounded-3xl surface-card transition-colors duration-300 hover:border-emerald-500/35 dark:hover:border-emerald-400/25",
         className
       )}
     >
@@ -89,7 +89,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       {/* Top specular hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/30 dark:via-white/25 to-transparent opacity-70"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/35 dark:via-emerald-300/25 to-transparent opacity-70"
       />
       <div className="relative z-10 h-full w-full">{children}</div>
     </motion.div>

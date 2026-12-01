@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "64px 72px",
           background:
-            "radial-gradient(circle at 20% 20%, #1d1545 0%, #090b18 48%, #05050A 100%)",
+            "radial-gradient(circle at 20% 20%, #0d3326 0%, #07130f 48%, #040807 100%)",
           color: "#FFFFFF",
           fontFamily: "sans-serif",
           position: "relative",
@@ -38,14 +38,14 @@ export default function OpenGraphImage() {
                 width: 62,
                 height: 62,
                 borderRadius: 16,
-                border: "3px solid #8B5CF6",
-                background: "#0B0D18",
+                border: "3px solid #10B981",
+                background: "#081410",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: 36,
                 fontWeight: 800,
-                color: "#E9D5FF",
+                color: "#D1FAE5",
               }}
             >
               R
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
               <span style={{ fontSize: 22, fontWeight: 700, letterSpacing: "0.18em" }}>
                 REZI.DEV
               </span>
-              <span style={{ fontSize: 14, color: "#94A3B8", letterSpacing: "0.14em" }}>
+              <span style={{ fontSize: 14, color: "#8AA59B", letterSpacing: "0.14em" }}>
                 TBILISI, GEORGIA · GLOBAL
               </span>
             </div>
@@ -92,7 +92,7 @@ export default function OpenGraphImage() {
             <span>Rezi Karanadze</span>
             <span
               style={{
-                background: "linear-gradient(90deg, #C4B5FD 0%, #67E8F9 50%, #6EE7B7 100%)",
+                background: "linear-gradient(90deg, #6EE7B7 0%, #5EEAD4 50%, #D9F99D 100%)",
                 backgroundClip: "text",
                 color: "transparent",
               }}

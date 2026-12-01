@@ -231,7 +231,7 @@ export default function AdminStudioPage() {
                   onClick={() => setTab(item.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                     tab === item.id
-                      ? "bg-gradient-to-r from-violet-600 to-cyan-600 text-white"
+                      ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white"
                       : "text-slate-600 dark:text-white/65 hover:text-slate-950 dark:hover:text-white"
                   }`}
                 >
@@ -258,7 +258,7 @@ export default function AdminStudioPage() {
             </p>
             <Link
               href="/auth/login"
-              className="mt-5 inline-block rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-6 py-2.5 text-sm font-semibold text-white"
+              className="mt-5 inline-block rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-2.5 text-sm font-semibold text-white"
             >
               Sign In as Admin
             </Link>
@@ -277,7 +277,7 @@ export default function AdminStudioPage() {
                 <section className="lg:col-span-7 rounded-3xl surface-card p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white">
-                      <FiEdit3 className="h-4 w-4 text-violet-500" />
+                      <FiEdit3 className="h-4 w-4 text-emerald-500" />
                       {editingId ? "Edit Knowledge Post" : "Write Knowledge Post"}
                     </h2>
                     <div className="flex items-center gap-2">
@@ -307,7 +307,7 @@ export default function AdminStudioPage() {
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="Article Title (e.g. Zero-Copy Streaming in Rust Axum)"
-                      className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                      className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                     />
 
                     <input
@@ -316,7 +316,7 @@ export default function AdminStudioPage() {
                       value={excerpt}
                       onChange={(e) => setExcerpt(e.target.value)}
                       placeholder="Short compelling excerpt for SEO & cards..."
-                      className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 px-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                      className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 px-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                     />
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -372,13 +372,13 @@ export default function AdminStudioPage() {
                         required
                         value={contentMd}
                         onChange={(e) => setContentMd(e.target.value)}
-                        className="w-full rounded-2xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 p-4 font-mono text-xs leading-relaxed text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                        className="w-full rounded-2xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 p-4 font-mono text-xs leading-relaxed text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                       />
                     )}
 
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg hover:opacity-95"
+                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg hover:opacity-95"
                     >
                       <FiPlus className="h-4 w-4" />
                       {editingId ? "Update Post" : "Publish Post"}
@@ -398,11 +398,11 @@ export default function AdminStudioPage() {
                       <div className="flex items-start justify-between gap-2">
                         <Link
                           href={`/blog/${p.slug}`}
-                          className="font-semibold text-sm text-slate-900 dark:text-white hover:text-violet-500"
+                          className="font-semibold text-sm text-slate-900 dark:text-white hover:text-emerald-500"
                         >
                           {p.title}
                         </Link>
-                        <span className="rounded-full bg-violet-500/15 px-2 py-0.5 font-mono text-[10px] uppercase text-violet-700 dark:text-violet-300 shrink-0">
+                        <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] uppercase text-emerald-700 dark:text-emerald-300 shrink-0">
                           {p.status}
                         </span>
                       </div>
@@ -421,7 +421,7 @@ export default function AdminStudioPage() {
                           <button
                             type="button"
                             onClick={() => handleEditPost(p)}
-                            className="text-violet-600 dark:text-violet-300 hover:underline"
+                            className="text-emerald-600 dark:text-emerald-300 hover:underline"
                           >
                             Edit
                           </button>
@@ -540,7 +540,7 @@ export default function AdminStudioPage() {
                         <button
                           type="button"
                           onClick={() => handleAddMilestone(inq.id)}
-                          className="rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white"
+                          className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white"
                         >
                           Add
                         </button>
@@ -570,7 +570,7 @@ export default function AdminStudioPage() {
                             {s.student_name} ({s.student_email}) · {s.track_title}
                           </p>
                         </div>
-                        <span className="rounded-full bg-violet-500/15 px-3 py-1 font-mono text-[10px] uppercase text-violet-700 dark:text-violet-300">
+                        <span className="rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-[10px] uppercase text-emerald-700 dark:text-emerald-300">
                           {s.status.replace("_", " ")}
                         </span>
                       </div>

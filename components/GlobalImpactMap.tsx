@@ -158,7 +158,7 @@ const GlobalImpactMap: React.FC = () => {
                     <motion.span
                       layoutId="map-filter-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet-600 via-cyan-600 to-emerald-600"
+                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-lime-600"
                     />
                   )}
                   {tab.label}
@@ -179,7 +179,7 @@ const GlobalImpactMap: React.FC = () => {
               </>
             ) : (
               <>
-                <FiPlay className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
+                <FiPlay className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300" />
                 <span>{t.map.autoTourPaused}</span>
               </>
             )}
@@ -282,7 +282,7 @@ const GlobalImpactMap: React.FC = () => {
               <path
                 d={WORLD_LAND_PATH}
                 fill="rgba(18, 21, 40, 0.9)"
-                stroke="rgba(139, 92, 246, 0.24)"
+                stroke="rgba(16, 185, 129, 0.24)"
                 strokeWidth="0.7"
               />
               <path d={WORLD_LAND_PATH} fill="url(#continent-dots)" />

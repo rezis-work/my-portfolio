@@ -60,7 +60,7 @@ export const CommandPalette: React.FC<{
         label: "Open Knowledge Blog (/blog)",
         group: t.command.groups.quick,
         hint: "Blog",
-        icon: <FiTerminal className="text-violet-500 dark:text-violet-300" />,
+        icon: <FiTerminal className="text-emerald-500 dark:text-emerald-300" />,
         run: () => {
           onClose();
           window.location.href = "/blog";
@@ -109,7 +109,7 @@ export const CommandPalette: React.FC<{
         icon: copied ? (
           <FiCheck className="text-emerald-500" />
         ) : (
-          <FiCopy className="text-violet-500 dark:text-violet-300" />
+          <FiCopy className="text-emerald-500 dark:text-emerald-300" />
         ),
         run: () => {
           navigator.clipboard?.writeText(CONTACT_EMAIL);
@@ -128,7 +128,7 @@ export const CommandPalette: React.FC<{
         icon: isDark ? (
           <FiSun className="text-amber-400" />
         ) : (
-          <FiMoon className="text-violet-600" />
+          <FiMoon className="text-emerald-600" />
         ),
         run: () => {
           setTheme(isDark ? "light" : "dark");
@@ -257,7 +257,7 @@ export const CommandPalette: React.FC<{
             className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-obsidian-100 shadow-[0_30px_100px_rgba(0,0,0,0.45)] dark:shadow-[0_30px_100px_rgba(0,0,0,0.85)]"
           >
             <div className="flex items-center gap-3 border-b border-slate-200 dark:border-white/10 px-4 py-3.5">
-              <FiSearch className="h-4 w-4 text-violet-600 dark:text-violet-300 shrink-0" />
+              <FiSearch className="h-4 w-4 text-emerald-600 dark:text-emerald-300 shrink-0" />
               <input
                 type="text"
                 autoFocus
@@ -287,7 +287,7 @@ export const CommandPalette: React.FC<{
                       onClick={item.run}
                       className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                         isSelected
-                          ? "bg-violet-500/15 dark:bg-violet-500/20 text-slate-950 dark:text-white border border-violet-500/30"
+                          ? "bg-emerald-500/15 dark:bg-emerald-500/20 text-slate-950 dark:text-white border border-emerald-500/30"
                           : "text-slate-700 dark:text-white/75 border border-transparent hover:bg-slate-100 dark:hover:bg-white/[0.04]"
                       }`}
                     >

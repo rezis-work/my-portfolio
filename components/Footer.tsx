@@ -25,7 +25,7 @@ const Footer = () => {
         className="relative z-10 rounded-3xl sm:rounded-[2rem] surface-card px-5 py-12 sm:px-12 sm:py-20 text-center overflow-hidden"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 75% 60% at 50% 100%, rgba(139, 92, 246, 0.16), transparent 70%)",
+            "radial-gradient(ellipse 75% 60% at 50% 100%, rgba(16, 185, 129, 0.16), transparent 70%)",
         }}
       >
         <div
@@ -50,7 +50,7 @@ const Footer = () => {
 
           <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <MagneticButton href={`mailto:${CONTACT_EMAIL}`} variant="primary">
-              <FiMail className="h-4 w-4 text-cyan-300" />
+              <FiMail className="h-4 w-4 text-emerald-300" />
               <span>{t.footer.ctaEmail}</span>
               <FiArrowUpRight className="h-4 w-4" />
             </MagneticButton>
@@ -65,7 +65,7 @@ const Footer = () => {
                 </>
               ) : (
                 <>
-                  <FiCopy className="h-4 w-4 text-violet-600 dark:text-violet-300" />
+                  <FiCopy className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
                   <span className="font-mono text-xs sm:text-sm">
                     {CONTACT_EMAIL}
                   </span>
@@ -101,7 +101,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               aria-label={profile.name}
               title={profile.name}
-              className="group flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-900 dark:bg-white/[0.05] transition-all duration-200 hover:-translate-y-1 hover:border-violet-500/50"
+              className="group flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-900 dark:bg-white/[0.05] transition-all duration-200 hover:-translate-y-1 hover:border-emerald-500/50"
             >
               <img
                 src={profile.img}

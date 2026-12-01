@@ -100,7 +100,7 @@ export default function ClientPortalPage() {
             <div className="mt-6 flex items-center justify-center gap-3">
               <Link
                 href="/auth/register"
-                className="rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white"
+                className="rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white"
               >
                 Register as Client
               </Link>
@@ -116,7 +116,7 @@ export default function ClientPortalPage() {
           <div className="rounded-3xl surface-card p-8 text-center max-w-lg mx-auto">
             <p className="text-sm text-slate-700 dark:text-white/80">
               You are signed in as a <strong>{user.role}</strong>. Head to your{" "}
-              <Link href="/portal/student" className="text-violet-500 underline">
+              <Link href="/portal/student" className="text-emerald-500 underline">
                 Student Hub
               </Link>
               .
@@ -210,7 +210,7 @@ export default function ClientPortalPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-600 to-violet-600 px-5 py-3 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60"
                 >
                   <FiSend className="h-4 w-4" />
                   <span>{submitting ? "Submitting..." : "Submit Project Brief"}</span>
@@ -310,7 +310,7 @@ export default function ClientPortalPage() {
                                   href={m.deliverable_url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-full bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-medium text-violet-700 dark:text-violet-300 hover:underline"
+                                  className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 hover:underline"
                                 >
                                   Preview
                                   <FiExternalLink className="h-3 w-3" />

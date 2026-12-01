@@ -21,9 +21,9 @@ export async function GET(
           alignItems: "center",
           justifyContent: "center",
           background:
-            "linear-gradient(135deg, #161933 0%, #080914 60%, #05060D 100%)",
+            "linear-gradient(135deg, #102920 0%, #07130F 60%, #040807 100%)",
           borderRadius: radius,
-          border: `${border}px solid #8B5CF6`,
+          border: `${border}px solid #10B981`,
           position: "relative",
         }}
       >
@@ -34,7 +34,7 @@ export async function GET(
             fontWeight: 800,
             letterSpacing: "-0.04em",
             background:
-              "linear-gradient(135deg, #FFFFFF 0%, #C4B5FD 45%, #06B6D4 100%)",
+              "linear-gradient(135deg, #FFFFFF 0%, #A7F3D0 45%, #2DD4BF 100%)",
             backgroundClip: "text",
             color: "transparent",
           }}
@@ -49,7 +49,7 @@ export async function GET(
             width: dot,
             height: dot,
             borderRadius: "9999px",
-            background: "#10B981",
+            background: "#A3E635",
           }}
         />
       </div>

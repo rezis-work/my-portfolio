@@ -135,9 +135,9 @@ export const BlogAIChatbot: React.FC<{
   return (
     <>
       {/* Sleek Compact Inline Callout Card */}
-      <div className="mt-10 rounded-2xl border border-violet-500/25 bg-gradient-to-r from-violet-500/[0.08] via-cyan-500/[0.05] to-emerald-500/[0.08] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mt-10 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-500/[0.08] via-teal-500/[0.05] to-lime-500/[0.07] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-600 text-white shadow-md">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-md">
             <FiCpu className="h-4 w-4" />
           </div>
           <div>
@@ -145,7 +145,7 @@ export const BlogAIChatbot: React.FC<{
               <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Have questions on this article?
               </h3>
-              <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] text-violet-700 dark:text-violet-300">
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
                 LangGraph · Qdrant
               </span>
             </div>
@@ -158,7 +158,7 @@ export const BlogAIChatbot: React.FC<{
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-4 py-2 text-xs font-semibold text-white shadow-md hover:opacity-95 active:scale-95 transition-all"
+          className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 text-xs font-semibold text-white shadow-md hover:opacity-95 active:scale-95 transition-all"
         >
           <FiZap className="h-3.5 w-3.5" />
           Ask AI
@@ -175,11 +175,11 @@ export const BlogAIChatbot: React.FC<{
           whileTap={{ scale: 0.95 }}
           onClick={() => setOpen(true)}
           aria-label="Open AI Blog Assistant"
-          className="fixed bottom-5 right-5 z-[5200] inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_12px_36px_rgba(124,58,237,0.45)]"
+          className="fixed bottom-5 right-5 z-[5200] inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_12px_36px_rgba(16,185,129,0.42)]"
         >
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-80" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-300" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-300 opacity-85" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-lime-300" />
           </span>
           <FiCpu className="h-4 w-4" />
           <span>Ask AI</span>
@@ -197,7 +197,7 @@ export const BlogAIChatbot: React.FC<{
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className={`fixed z-[7600] flex flex-col overflow-hidden rounded-3xl border border-slate-200 dark:border-white/15 bg-white/95 dark:bg-[#090b16]/95 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.35)] dark:shadow-[0_24px_90px_rgba(0,0,0,0.85)] transition-[width,height] duration-300 ${
+            className={`fixed z-[7600] flex flex-col overflow-hidden rounded-3xl border border-slate-200 dark:border-white/15 bg-white/95 dark:bg-[#07120e]/95 backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.35)] dark:shadow-[0_24px_90px_rgba(0,0,0,0.85)] transition-[width,height] duration-300 ${
               expanded
                 ? "bottom-4 right-4 left-4 sm:left-auto sm:w-[540px] h-[82vh] max-h-[760px]"
                 : "bottom-4 right-4 left-4 sm:left-auto sm:w-[400px] h-[510px] max-h-[74vh]"
@@ -206,7 +206,7 @@ export const BlogAIChatbot: React.FC<{
             {/* Compact Widget Header */}
             <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 px-4 py-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-600 text-white">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white">
                   <FiCpu className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
@@ -231,7 +231,7 @@ export const BlogAIChatbot: React.FC<{
                     onClick={() => setMode("concise")}
                     className={`rounded-full px-2 py-0.5 transition-colors ${
                       mode === "concise"
-                        ? "bg-violet-600 text-white font-semibold"
+                        ? "bg-emerald-600 text-white font-semibold"
                         : "text-slate-500 dark:text-white/55 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
@@ -242,7 +242,7 @@ export const BlogAIChatbot: React.FC<{
                     onClick={() => setMode("detailed")}
                     className={`rounded-full px-2 py-0.5 transition-colors ${
                       mode === "detailed"
-                        ? "bg-violet-600 text-white font-semibold"
+                        ? "bg-emerald-600 text-white font-semibold"
                         : "text-slate-500 dark:text-white/55 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
@@ -311,7 +311,7 @@ export const BlogAIChatbot: React.FC<{
                         key={prompt}
                         type="button"
                         onClick={() => sendQuestion(prompt)}
-                        className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-3 py-2 text-left text-[11px] font-medium text-slate-700 dark:text-white/80 hover:border-violet-500/50 hover:bg-violet-500/5 transition-colors"
+                        className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-3 py-2 text-left text-[11px] font-medium text-slate-700 dark:text-white/80 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-colors"
                       >
                         {prompt}
                       </button>
@@ -334,7 +334,7 @@ export const BlogAIChatbot: React.FC<{
                     <div
                       className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 ${
                         isUser
-                          ? "bg-gradient-to-r from-violet-600 to-cyan-600 text-white text-xs sm:text-[13px]"
+                          ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs sm:text-[13px]"
                           : msg.error
                           ? "border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 text-xs"
                           : "border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-obsidian-100 text-slate-800 dark:text-white/90"
@@ -360,9 +360,9 @@ export const BlogAIChatbot: React.FC<{
                               [msg.id]: !prev[msg.id],
                             }))
                           }
-                          className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-500 dark:text-white/45 hover:text-violet-600 dark:hover:text-violet-300"
+                          className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-500 dark:text-white/45 hover:text-emerald-600 dark:hover:text-emerald-300"
                         >
-                          <FiDatabase className="h-3 w-3 text-cyan-500" />
+                          <FiDatabase className="h-3 w-3 text-teal-500" />
                           <span>
                             {msg.sources.length} vector sources
                             {msg.used_cross_blog ? " · cross-blog" : ""}
@@ -385,11 +385,11 @@ export const BlogAIChatbot: React.FC<{
                                   <Link
                                     href={`/blog/${src.slug}`}
                                     onClick={() => setOpen(false)}
-                                    className="font-semibold text-violet-700 dark:text-violet-300 truncate hover:underline"
+                                    className="font-semibold text-emerald-700 dark:text-emerald-300 truncate hover:underline"
                                   >
                                     {src.section || src.title}
                                   </Link>
-                                  <span className="shrink-0 text-emerald-600 dark:text-emerald-400">
+                                  <span className="shrink-0 text-teal-600 dark:text-teal-400">
                                     {Math.round(src.score * 100)}%
                                   </span>
                                 </div>
@@ -408,7 +408,7 @@ export const BlogAIChatbot: React.FC<{
                             key={q}
                             type="button"
                             onClick={() => sendQuestion(q)}
-                            className="rounded-full border border-violet-500/25 bg-violet-500/[0.07] px-2.5 py-1 text-[10.5px] text-violet-700 dark:text-violet-200 hover:bg-violet-500/15 transition-colors text-left"
+                            className="rounded-full border border-emerald-500/25 bg-emerald-500/[0.07] px-2.5 py-1 text-[10.5px] text-emerald-700 dark:text-emerald-200 hover:bg-emerald-500/15 transition-colors text-left"
                           >
                             {q}
                           </button>
@@ -420,8 +420,8 @@ export const BlogAIChatbot: React.FC<{
               })}
 
               {thinking && (
-                <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-3 py-1.5 text-[11px] font-mono text-violet-700 dark:text-violet-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-mono text-emerald-700 dark:text-emerald-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-lime-400 animate-ping" />
                   <span>Searching Qdrant...</span>
                 </div>
               )}
@@ -430,7 +430,7 @@ export const BlogAIChatbot: React.FC<{
             {/* Compact Input */}
             <form
               onSubmit={handleSubmit}
-              className="border-t border-slate-200 dark:border-white/10 p-3 bg-white dark:bg-[#090b16]"
+              className="border-t border-slate-200 dark:border-white/10 p-3 bg-white dark:bg-[#07120e]"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -439,13 +439,13 @@ export const BlogAIChatbot: React.FC<{
                   onChange={(e) => setInput(e.target.value)}
                   disabled={thinking}
                   placeholder="Ask a quick question..."
-                  className="flex-1 rounded-full border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-obsidian-100 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-violet-500"
+                  className="flex-1 rounded-full border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-obsidian-100 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500"
                 />
                 <button
                   type="submit"
                   disabled={thinking || !input.trim()}
                   aria-label="Send question"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-md hover:opacity-95 disabled:opacity-45 transition-opacity"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md hover:opacity-95 disabled:opacity-45 transition-opacity"
                 >
                   <FiSend className="h-3.5 w-3.5" />
                 </button>

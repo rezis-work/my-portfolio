@@ -93,7 +93,7 @@ export default function StudentPortalPage() {
 
       <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-10 sm:py-14">
         <div className="mb-10">
-          <span className="font-mono text-xs uppercase tracking-[0.24em] text-violet-600 dark:text-violet-300">
+          <span className="font-mono text-xs uppercase tracking-[0.24em] text-emerald-600 dark:text-emerald-300">
             Mentorship &amp; Academy
           </span>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
@@ -109,7 +109,7 @@ export default function StudentPortalPage() {
           <div className="h-64 rounded-3xl surface-card animate-pulse" />
         ) : !user ? (
           <div className="rounded-3xl surface-card p-8 text-center max-w-lg mx-auto">
-            <FiBookOpen className="mx-auto h-10 w-10 text-violet-500" />
+            <FiBookOpen className="mx-auto h-10 w-10 text-emerald-500" />
             <h2 className="mt-4 font-display text-xl font-bold text-slate-900 dark:text-white">
               Join Rezi&apos;s Student Hub
             </h2>
@@ -120,7 +120,7 @@ export default function StudentPortalPage() {
             <div className="mt-6 flex items-center justify-center gap-3">
               <Link
                 href="/auth/register"
-                className="rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white"
+                className="rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white"
               >
                 Register as Student
               </Link>
@@ -146,11 +146,11 @@ export default function StudentPortalPage() {
                   }}
                   className={`rounded-3xl p-5 text-left transition-all ${
                     idx === activeTrackIdx
-                      ? "surface-card border-violet-500 ring-1 ring-violet-500/40"
+                      ? "surface-card border-emerald-500 ring-1 ring-emerald-500/40"
                       : "surface-card opacity-80 hover:opacity-100"
                   }`}
                 >
-                  <span className="rounded-full bg-violet-500/15 px-2.5 py-0.5 font-mono text-[10px] uppercase text-violet-700 dark:text-violet-300">
+                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] uppercase text-emerald-700 dark:text-emerald-300">
                     {tr.level}
                   </span>
                   <h2 className="mt-2.5 font-display text-lg font-bold text-slate-900 dark:text-white">
@@ -176,7 +176,7 @@ export default function StudentPortalPage() {
                           onClick={() => setActiveLessonId(l.id)}
                           className={`rounded-full px-3 py-1 text-xs font-mono ${
                             l.id === activeLesson.id
-                              ? "bg-violet-600 text-white"
+                              ? "bg-emerald-600 text-white"
                               : "bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/70"
                           }`}
                         >
@@ -205,7 +205,7 @@ export default function StudentPortalPage() {
 
                 <section className="lg:col-span-5 rounded-3xl surface-card p-6 sm:p-7">
                   <h3 className="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white">
-                    <FiCode className="h-4 w-4 text-violet-500" />
+                    <FiCode className="h-4 w-4 text-emerald-500" />
                     Submit PR for Review
                   </h3>
 
@@ -226,7 +226,7 @@ export default function StudentPortalPage() {
                         value={repoUrl}
                         onChange={(e) => setRepoUrl(e.target.value)}
                         placeholder="https://github.com/you/project/pull/1"
-                        className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                        className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                       />
                     </div>
 
@@ -239,7 +239,7 @@ export default function StudentPortalPage() {
                         value={liveUrl}
                         onChange={(e) => setLiveUrl(e.target.value)}
                         placeholder="https://your-demo.vercel.app"
-                        className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                        className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                       />
                     </div>
 
@@ -252,14 +252,14 @@ export default function StudentPortalPage() {
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Anything specific you'd like Rezi to review?"
-                        className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 p-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                        className="w-full rounded-xl border border-slate-300 dark:border-white/12 bg-slate-50 dark:bg-obsidian/80 p-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60"
                     >
                       <FiSend className="h-4 w-4" />
                       {submitting ? "Submitting..." : "Submit Assignment"}
@@ -309,13 +309,13 @@ export default function StudentPortalPage() {
                           href={s.repo_or_pr_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1.5 inline-flex items-center gap-1 font-mono text-xs text-violet-600 dark:text-violet-300 hover:underline"
+                          className="mt-1.5 inline-flex items-center gap-1 font-mono text-xs text-emerald-600 dark:text-emerald-300 hover:underline"
                         >
                           {s.repo_or_pr_url}
                           <FiExternalLink className="h-3 w-3" />
                         </a>
                         {s.mentor_feedback && (
-                          <div className="mt-2.5 rounded-xl bg-violet-500/10 border border-violet-500/20 p-3 text-xs text-slate-700 dark:text-white/85">
+                          <div className="mt-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3 text-xs text-slate-700 dark:text-white/85">
                             <strong>Rezi&apos;s Review:</strong> {s.mentor_feedback}
                           </div>
                         )}
@@ -327,13 +327,13 @@ export default function StudentPortalPage() {
 
               <section className="lg:col-span-5 rounded-3xl surface-card p-6">
                 <h3 className="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white mb-4">
-                  <FiBookmark className="h-4 w-4 text-violet-500" />
+                  <FiBookmark className="h-4 w-4 text-emerald-500" />
                   Saved Knowledge Posts ({bookmarks.length})
                 </h3>
                 {bookmarks.length === 0 ? (
                   <p className="text-xs text-slate-500 dark:text-white/55">
                     Bookmark articles in the{" "}
-                    <Link href="/blog" className="text-violet-500 underline">
+                    <Link href="/blog" className="text-emerald-500 underline">
                       Knowledge Blog
                     </Link>{" "}
                     to keep them here for quick study.
@@ -344,7 +344,7 @@ export default function StudentPortalPage() {
                       <Link
                         key={b.id}
                         href={`/blog/${b.slug}`}
-                        className="block rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-obsidian/60 p-3.5 hover:border-violet-500/40 transition-colors"
+                        className="block rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-obsidian/60 p-3.5 hover:border-emerald-500/40 transition-colors"
                       >
                         <p className="font-semibold text-sm text-slate-900 dark:text-white">
                           {b.title}

@@ -102,7 +102,7 @@ const RecentProjects = () => {
                           stiffness: 380,
                           damping: 30,
                         }}
-                        className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet-600 via-cyan-600 to-emerald-600"
+                        className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-lime-600"
                       />
                     )}
                     {t.projects.categories[cat] || cat}
@@ -174,7 +174,7 @@ const RecentProjects = () => {
 
                   <div className="mt-4 sm:mt-5 flex flex-1 flex-col justify-between">
                     <div>
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-violet-700 dark:group-hover:text-violet-200 transition-colors">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors">
                         {project.title}
                       </h3>
                       <p
@@ -204,7 +204,7 @@ const RecentProjects = () => {
                         <button
                           type="button"
                           onClick={() => setActiveProject(project)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-white/85 hover:border-violet-500/40 transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-white/85 hover:border-emerald-500/45 transition-colors"
                         >
                           <FiInfo className="h-3.5 w-3.5" />
                           {t.projects.details}

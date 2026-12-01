@@ -65,17 +65,17 @@ export const InfiniteMovingCards = ({
         {items.map((item, idx) => (
           <li
             key={`${item.name}-${idx}`}
-            className="w-[82vw] sm:w-[440px] md:w-[500px] relative rounded-3xl surface-card flex-shrink-0 p-6 sm:p-8 transition-colors duration-300 hover:border-violet-500/40"
+            className="w-[82vw] sm:w-[440px] md:w-[500px] relative rounded-3xl surface-card flex-shrink-0 p-6 sm:p-8 transition-colors duration-300 hover:border-emerald-500/40"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent"
             />
             <blockquote className="flex h-full flex-col justify-between gap-5">
               <div className="relative">
                 <span
                   aria-hidden="true"
-                  className="font-display text-5xl leading-none text-violet-500/30 select-none block -mb-3"
+                  className="font-display text-5xl leading-none text-emerald-500/30 select-none block -mb-3"
                 >
                   &ldquo;
                 </span>
@@ -85,7 +85,7 @@ export const InfiniteMovingCards = ({
               </div>
 
               <div className="relative z-10 flex items-center gap-3.5 pt-4 border-t border-slate-200 dark:border-white/[0.07]">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-violet-500/30 bg-violet-500/15 p-0.5">
+                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-emerald-500/30 bg-emerald-500/15 p-0.5">
                   <img
                     src={item.img}
                     alt={item.name}

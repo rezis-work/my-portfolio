@@ -99,7 +99,7 @@ export const FloatingNav = ({
             href="/blog"
             aria-label="Knowledge Blog"
             title="Knowledge Blog"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-violet-600 dark:text-violet-300"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-emerald-600 dark:text-emerald-300"
           >
             <FiBookOpen className="h-3.5 w-3.5" />
           </Link>
@@ -117,7 +117,7 @@ export const FloatingNav = ({
             type="button"
             onClick={onOpenCommand}
             aria-label="Open command search"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-slate-700 dark:text-white/80 hover:border-violet-500/50 transition-colors"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-slate-700 dark:text-white/80 hover:border-emerald-500/50 transition-colors"
           >
             <FiSearch className="h-3.5 w-3.5" />
           </button>
@@ -130,7 +130,7 @@ export const FloatingNav = ({
         className={cn(
           "hidden md:flex pointer-events-auto items-center gap-1.5 rounded-full border px-3 py-2 backdrop-blur-xl transition-shadow duration-300",
           scrolled
-            ? "shadow-[0_12px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.65),0_0_25px_rgba(139,92,246,0.12)]"
+            ? "shadow-[0_12px_40px_rgba(6,24,18,0.12)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.65),0_0_25px_rgba(16,185,129,0.14)]"
             : "shadow-sm"
         )}
         style={{
@@ -159,7 +159,7 @@ export const FloatingNav = ({
                 className={cn(
                   "relative rounded-full px-2.5 lg:px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 whitespace-nowrap",
                   isActive
-                    ? "text-violet-800 dark:text-white"
+                    ? "text-emerald-800 dark:text-white"
                     : "text-slate-600 dark:text-white/60 hover:text-slate-950 dark:hover:text-white"
                 )}
               >
@@ -167,7 +167,7 @@ export const FloatingNav = ({
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-violet-500/15 dark:bg-gradient-to-r dark:from-violet-500/30 dark:via-fuchsia-500/20 dark:to-cyan-500/25 border border-violet-500/25 dark:border-white/15"
+                    className="absolute inset-0 -z-10 rounded-full bg-emerald-500/15 dark:bg-gradient-to-r dark:from-emerald-500/30 dark:via-teal-500/22 dark:to-lime-500/20 border border-emerald-500/30 dark:border-emerald-400/20"
                   />
                 )}
                 {item.name}
@@ -177,7 +177,7 @@ export const FloatingNav = ({
 
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1 rounded-full px-2.5 lg:px-3 py-1.5 text-[13px] font-medium text-violet-700 dark:text-violet-300 hover:bg-violet-500/10 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 lg:px-3 py-1.5 text-[13px] font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition-colors whitespace-nowrap"
           >
             <FiBookOpen className="h-3.5 w-3.5" />
             Blog
@@ -189,7 +189,7 @@ export const FloatingNav = ({
         <div className="flex items-center gap-1.5">
           <Link
             href={portalHref}
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:opacity-95 transition-opacity whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:opacity-95 transition-opacity whitespace-nowrap"
           >
             <FiUser className="h-3 w-3" />
             <span>{user ? user.name.split(" ")[0] : "Portal"}</span>
@@ -200,9 +200,9 @@ export const FloatingNav = ({
             type="button"
             onClick={onOpenCommand}
             aria-label="Open command palette"
-            className="inline-flex items-center gap-1 rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-mono text-slate-700 dark:text-white/75 hover:border-violet-500/50 hover:bg-violet-500/10 hover:text-slate-950 dark:hover:text-white transition-all"
+            className="inline-flex items-center gap-1 rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-mono text-slate-700 dark:text-white/75 hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-slate-950 dark:hover:text-white transition-all"
           >
-            <FiCommand className="h-3 w-3 text-violet-600 dark:text-violet-300" />
+            <FiCommand className="h-3 w-3 text-emerald-600 dark:text-emerald-300" />
             <span>K</span>
           </button>
         </div>

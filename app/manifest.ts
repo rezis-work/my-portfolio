@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#05050A",
-    theme_color: "#05050A",
+    background_color: "#040807",
+    theme_color: "#040807",
     categories: ["developer", "portfolio", "technology"],
     icons: [
       {

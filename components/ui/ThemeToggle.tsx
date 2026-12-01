@@ -22,7 +22,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Light mode" : "Dark mode"}
-      className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-slate-700 dark:text-amber-300 hover:border-violet-500/50 hover:bg-violet-500/10 transition-colors ${className}`}
+      className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-slate-700 dark:text-amber-300 hover:border-emerald-500/50 hover:bg-emerald-500/10 transition-colors ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (
@@ -43,7 +43,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({
             exit={{ rotate: -90, scale: 0.5, opacity: 0 }}
             transition={{ duration: 0.22 }}
           >
-            <FiMoon className="h-3.5 w-3.5 text-violet-700" />
+            <FiMoon className="h-3.5 w-3.5 text-emerald-700" />
           </motion.span>
         )}
       </AnimatePresence>

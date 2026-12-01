@@ -51,7 +51,7 @@ export const PortalHeader: React.FC = () => {
               href="/blog"
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                 pathname.startsWith("/blog")
-                  ? "bg-violet-500/15 text-violet-700 dark:text-white"
+                  ? "bg-emerald-500/15 text-emerald-700 dark:text-white"
                   : "text-slate-600 dark:text-white/65 hover:text-slate-950 dark:hover:text-white"
               }`}
             >
@@ -64,7 +64,7 @@ export const PortalHeader: React.FC = () => {
                 href={portalHref}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                   pathname.startsWith("/portal") || pathname.startsWith("/admin")
-                    ? "bg-violet-500/15 text-violet-700 dark:text-white"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-white"
                     : "text-slate-600 dark:text-white/65 hover:text-slate-950 dark:hover:text-white"
                 }`}
               >
@@ -73,7 +73,7 @@ export const PortalHeader: React.FC = () => {
                 ) : user.role === "client" ? (
                   <FiBriefcase className="h-3.5 w-3.5 text-cyan-500" />
                 ) : (
-                  <FiUser className="h-3.5 w-3.5 text-violet-500" />
+                  <FiUser className="h-3.5 w-3.5 text-emerald-500" />
                 )}
                 {user.role === "admin"
                   ? "Admin Studio"
@@ -114,14 +114,14 @@ export const PortalHeader: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <Link
                 href="/auth/login"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-white/15 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-white/85 hover:border-violet-500/50 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-white/15 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-white/85 hover:border-emerald-500/50 transition-colors"
               >
                 <FiLogIn className="h-3.5 w-3.5" />
                 Sign In
               </Link>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center rounded-full bg-gradient-to-r from-violet-600 to-cyan-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-95 transition-opacity"
+                className="inline-flex items-center rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-95 transition-opacity"
               >
                 Join
               </Link>
