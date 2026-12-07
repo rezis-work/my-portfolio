@@ -620,9 +620,9 @@ export const socialMedia = [
   },
   {
     id: 2,
-    name: "X / Twitter",
-    img: "/twit.svg",
-    link: "https://x.com/shikuzeki",
+    name: "Toptal",
+    img: "/toptal.svg",
+    link: "https://www.toptal.com/developers/resume/rezi-karanadze",
   },
   {
     id: 3,

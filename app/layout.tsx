@@ -118,7 +118,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@shikuzeki",
     title: "Rezi Karanadze — Senior Full-Stack Software Engineer",
     description:
       "7+ years building resilient full-stack products with TypeScript, Rust, and modern web frameworks.",
@@ -142,7 +141,7 @@ const jsonLd = {
       sameAs: [
         "https://github.com/rezis-work",
         "https://www.linkedin.com/in/rezi-karanadze/",
-        "https://x.com/shikuzeki",
+        "https://www.toptal.com/developers/resume/rezi-karanadze",
       ],
       knowsAbout: [
         "TypeScript",
