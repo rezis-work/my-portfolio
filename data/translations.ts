@@ -339,23 +339,9 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "Launch Live App",
       categories: {
         All: "All",
-        "Food & Discovery": "Food & Discovery",
-        "Creator Platform": "Creator Platform",
         Gaming: "Gaming",
       },
       items: {
-        3: {
-          subtitle: "Georgia's Dining, Menus & Table Discovery Hub",
-          des: "Discover Georgian and international restaurants across Tbilisi — interactive menus, photos, recipes, reviews, category filters, and table booking in one place.",
-          longDes:
-            "Full-stack bilingual dining discovery platform built with Next.js and TypeScript for exploring Georgia's culinary scene with instant dish search, 13+ venue filters, menus, recipes, and reviews.",
-        },
-        4: {
-          subtitle: "Georgian YouTube Creator Pulse & AI Community Hub",
-          des: "Live pulse of Georgian YouTube featuring a creator hype exchange, AI roast & meme studio, daily caption battles, hype/cringe polls, quizzes, and creator shop.",
-          longDes:
-            "Interactive community hub engineered with SvelteKit and TypeScript for Georgian YouTube fans and creators with a live hype ticker, XP bounties, AI studio tools, and bilingual KA/EN support.",
-        },
         5: {
           subtitle: "21-Game 60fps PixiJS Casino & Arcade Platform",
           des: "Play 21 luxury originals, 6×5 cascading & 3×3 retro video slots, Crash, Blackjack, Roulette, and VIP tables with silky 60fps PixiJS gameplay.",
@@ -413,16 +399,6 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack Software Engineer",
           summary:
             "Live concert memories, Spotify artist sync, venue check-ins, and rare memorabilia platform connecting music fans worldwide.",
-        },
-        getube: {
-          role: "Creator & Full-Stack",
-          summary:
-            "Live pulse of Georgian YouTube featuring a real-time creator hype exchange, AI roast studio, caption battles, and XP polls.",
-        },
-        georestaurants: {
-          role: "Creator & Full-Stack",
-          summary:
-            "Bilingual culinary platform for Georgia — interactive menus, photos, recipes, 13+ venue filters, reviews, and table booking.",
         },
         "neon-vault": {
           role: "Creator & WebGL Engineer",
@@ -670,23 +646,9 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "გახსენი ლაივ აპი",
       categories: {
         All: "ყველა",
-        "Food & Discovery": "რესტორნები",
-        "Creator Platform": "კრეატორები",
         Gaming: "გეიმინგი",
       },
       items: {
-        3: {
-          subtitle: "საქართველოს რესტორნების, მენიუებისა და ჯავშნის ჰაბი",
-          des: "იპოვე ქართული და საერთაშორისო რესტორნები თბილისში — მენიუები, ფოტოები, რეცეპტები, შეფასებები და მაგიდის დაჯავშნა ერთ სივრცეში.",
-          longDes:
-            "ბილინგვური Full-Stack პლატფორმა Next.js-სა და TypeScript-ზე — კერძების მყისიერი ძიებით, 13+ კატეგორიის ფილტრით, ციფრული მენიუებით და რეცეპტებით.",
-        },
-        4: {
-          subtitle: "ქართული YouTube-ის პულსი და AI კომუნის ჰაბი",
-          des: "ქართული YouTube-ის ცოცხალი პულსი: ჰაიპ-ბირჟა, AI როასტ და მემების სტუდია, დღის კაპშენ-ბრძოლა, ქვიზები და კრეატორების მაღაზია.",
-          longDes:
-            "SvelteKit-ითა და TypeScript-ით შექმნილი ინტერაქტიული პლატფორმა ქართველი იუთუბერების გულშემატკივრებისთვის — XP ბაუნთებით, AI ინსტრუმენტებით და ცოცხალი გამოკითხვებით.",
-        },
         5: {
           subtitle: "21 თამაშიანი 60fps PixiJS კაზინო და არკადის პლატფორმა",
           des: "21 ორიგინალი თამაში, კასკადური და რეტრო სლოტები, Crash, Blackjack, Roulette და VIP მაგიდები 60fps PixiJS გრაფიკით.",
@@ -744,16 +706,6 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack Software Engineer",
           summary:
             "კონცერტის მოგონებების, Spotify სინქრონიზაციისა და იშვიათი მემორაბილიის მუსიკალური პლატფორმა.",
-        },
-        getube: {
-          role: "შემქმნელი & Full-Stack",
-          summary:
-            "ქართული YouTube-ის ცოცხალი ჰაბი ჰაიპ-ბირჟით, AI როასტ სტუდიით და კაპშენ-ბრძოლებით.",
-        },
-        georestaurants: {
-          role: "შემქმნელი & Full-Stack",
-          summary:
-            "საქართველოს ბილინგვური კულინარიული პლატფორმა მენიუებით, ფილტრებით და მაგიდის დაჯავშნით.",
         },
         "neon-vault": {
           role: "შემქმნელი & WebGL ინჟინერი",
@@ -1001,23 +953,9 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "Abrir App en Vivo",
       categories: {
         All: "Todos",
-        "Food & Discovery": "Gastronomía",
-        "Creator Platform": "Creadores",
         Gaming: "Gaming",
       },
       items: {
-        3: {
-          subtitle: "Guía Gastronómica, Menús y Reservas de Georgia",
-          des: "Encuentra restaurantes georgianos e internacionales en Tiflis — menús interactivos, fotos, recetas, reseñas, filtros y reservas en un solo lugar.",
-          longDes:
-            "Plataforma bilingüe full-stack en Next.js y TypeScript para explorar la escena culinaria de Georgia con búsqueda de platos, 13+ categorías y menús digitales.",
-        },
-        4: {
-          subtitle: "Pulso de YouTube en Georgia y Hub Comunitario IA",
-          des: "El pulso en vivo de YouTube en Georgia: bolsa de hype de creadores, estudio de memes y roasts con IA, batallas diarias, encuestas y tienda.",
-          longDes:
-            "Hub interactivo creado con SvelteKit y TypeScript para la comunidad de creadores en Georgia con ticker en tiempo real, recompensas XP y herramientas con IA.",
-        },
         5: {
           subtitle: "Plataforma Arcade y Casino de 21 Juegos a 60fps en PixiJS",
           des: "Juega 21 originales de lujo, slots en cascada 6×5 y retro 3×3, Crash, Blackjack, Ruleta y mesas VIP a 60fps fluidos con PixiJS.",
@@ -1075,16 +1013,6 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack Software Engineer",
           summary:
             "Comunidad musical para revivir conciertos, sincronizar artistas de Spotify y coleccionar memorabilia única.",
-        },
-        getube: {
-          role: "Creador y Full-Stack",
-          summary:
-            "Hub comunitario de YouTube en Georgia con bolsa de hype, estudio de memes con IA y encuestas.",
-        },
-        georestaurants: {
-          role: "Creador y Full-Stack",
-          summary:
-            "Plataforma gastronómica bilingüe de Georgia con menús interactivos, recetas y reservas.",
         },
         "neon-vault": {
           role: "Creador e Ingeniero WebGL",

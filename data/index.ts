@@ -26,10 +26,7 @@ export interface PersonalProject {
   subtitle: string;
   des: string;
   longDes: string;
-  category:
-    | "Food & Discovery"
-    | "Creator Platform"
-    | "Gaming";
+  category: "Gaming";
   featured?: boolean;
   img: string;
   stack: string[];
@@ -272,36 +269,6 @@ export const enterpriseProjects: EnterpriseProject[] = [
 
 export const projects: PersonalProject[] = [
   {
-    id: 3,
-    title: "GeoRestaurants",
-    subtitle: "Georgia's Dining, Menus & Table Discovery Hub",
-    des: "Discover Georgian and international restaurants across Tbilisi — interactive menus, photos, recipes, reviews, category filters, and table booking in one place.",
-    longDes:
-      "Full-stack bilingual dining discovery platform built with Next.js and TypeScript for exploring Georgia's culinary scene. Features instant restaurant & dish search, 13+ venue category filters, digital menus, community feed, recipes, and multilingual navigation.",
-    category: "Food & Discovery",
-    featured: true,
-    img: "/projects/georestaurants.png",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "i18n (EN/KA)", "Full-Stack"],
-    link: "https://www.georestaurants.com/en",
-    accentHex: "#D97706",
-    year: "2026",
-  },
-  {
-    id: 4,
-    title: "GeTube",
-    subtitle: "Georgian YouTube Creator Pulse & AI Community Hub",
-    des: "Live pulse of Georgian YouTube featuring a creator hype exchange, AI roast & meme studio, daily caption battles, hype/cringe polls, quizzes, and creator shop.",
-    longDes:
-      "Interactive dark-mode community hub engineered with SvelteKit and TypeScript for Georgian YouTube fans and creators. Includes a real-time creator hype ticker, gamified XP bounties, AI-assisted joke & caption tools, live creator polls, and bilingual KA/EN support.",
-    category: "Creator Platform",
-    featured: true,
-    img: "/projects/getube.png",
-    stack: ["SvelteKit", "TypeScript", "Tailwind CSS", "AI Studio", "Gamification"],
-    link: "https://getube.vercel.app/",
-    accentHex: "#F43F5E",
-    year: "2026",
-  },
-  {
     id: 5,
     title: "Neon Vault",
     subtitle: "21-Game 60fps PixiJS Casino & Arcade Platform",
@@ -427,40 +394,6 @@ export const mapProjectNodes: MapProjectNode[] = [
     image: "/projects/philips.jpg",
     link: "https://www.philips.com/",
     accentHex: "#00A8E8",
-  },
-  {
-    id: "getube",
-    title: "GeTube",
-    role: "Creator & Full-Stack",
-    kind: "Personal",
-    location: "Black Sea · Caucasus Hub",
-    regionTag: "Georgia · Creator Community",
-    lat: 41.0,
-    lon: 29.0,
-    coordsLabel: "41.62° N · 41.63° E",
-    summary:
-      "Live pulse of Georgian YouTube featuring a real-time creator hype exchange, AI roast studio, caption battles, and XP polls.",
-    stack: ["SvelteKit", "TypeScript", "AI Studio", "Gamification"],
-    image: "/projects/getube.png",
-    link: "https://getube.vercel.app/",
-    accentHex: "#F43F5E",
-  },
-  {
-    id: "georestaurants",
-    title: "GeoRestaurants",
-    role: "Creator & Full-Stack",
-    kind: "Personal",
-    location: "Tbilisi, Georgia",
-    regionTag: "Origin HQ · Dining Discovery",
-    lat: 41.72,
-    lon: 44.83,
-    coordsLabel: "41.72° N · 44.83° E",
-    summary:
-      "Bilingual culinary platform for Georgia — interactive menus, photos, recipes, 13+ venue filters, reviews, and table booking.",
-    stack: ["Next.js", "TypeScript", "i18n (EN/KA)", "Full-Stack"],
-    image: "/projects/georestaurants.png",
-    link: "https://www.georestaurants.com/en",
-    accentHex: "#D97706",
   },
   {
     id: "neon-vault",

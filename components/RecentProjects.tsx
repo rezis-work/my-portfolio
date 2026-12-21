@@ -7,12 +7,7 @@ import { useLanguage } from "@/lib/i18n";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { FiArrowUpRight, FiExternalLink, FiInfo, FiStar, FiX } from "react-icons/fi";
 
-const CATEGORIES = [
-  "All",
-  "Food & Discovery",
-  "Creator Platform",
-  "Gaming",
-] as const;
+const CATEGORIES = ["All", "Gaming"] as const;
 
 const RecentProjects = () => {
   const { t } = useLanguage();
@@ -53,59 +48,59 @@ const RecentProjects = () => {
         </h2>
         <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-white/60">
           {t.projects.subtitlePrefix}{" "}
-          <span className="text-orange-600 dark:text-orange-300 font-medium">
-            GeoRestaurants
-          </span>
-          ,{" "}
-          <span className="text-rose-600 dark:text-rose-300 font-medium">
-            GeTube
-          </span>
-          , &amp;{" "}
-          <span className="text-teal-600 dark:text-teal-300 font-medium">
+          <span className="text-emerald-600 dark:text-emerald-300 font-medium">
             Neon Vault
           </span>
           .
         </p>
 
-        {/* Horizontal scroll-friendly mobile filter pills */}
-        <div className="mt-7 flex justify-center">
-          <div className="max-w-full overflow-x-auto no-scrollbar">
-            <div className="relative z-0 isolate inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-obsidian-100/90 p-1.5 shadow-sm">
-              {CATEGORIES.map((cat) => {
-                const active = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`relative rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
-                      active
-                        ? "text-white"
-                        : "text-slate-600 dark:text-white/60 hover:text-slate-950 dark:hover:text-white"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="project-filter-pill"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                        className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-lime-600"
-                      />
-                    )}
-                    {t.projects.categories[cat] || cat}
-                  </button>
-                );
-              })}
+        {/* Show category filters only when multiple personal projects exist */}
+        {projects.length > 1 && (
+          <div className="mt-7 flex justify-center">
+            <div className="max-w-full overflow-x-auto no-scrollbar">
+              <div className="relative z-0 isolate inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-obsidian-100/90 p-1.5 shadow-sm">
+                {CATEGORIES.map((cat) => {
+                  const active = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`relative rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                        active
+                          ? "text-white"
+                          : "text-slate-600 dark:text-white/60 hover:text-slate-950 dark:hover:text-white"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="project-filter-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 30,
+                          }}
+                          className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-lime-600"
+                        />
+                      )}
+                      {t.projects.categories[cat] || cat}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Personal Projects Showcase Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+      <div
+        className={
+          filtered.length === 1
+            ? "max-w-3xl mx-auto"
+            : "grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6"
+        }
+      >
         <AnimatePresence mode="popLayout">
           {filtered.map((project, idx) => {
             const loc = t.projects.items[project.id];
@@ -121,7 +116,9 @@ const RecentProjects = () => {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35 }}
                 className={`${
-                  filtered.length % 2 === 1 && idx === filtered.length - 1
+                  filtered.length > 1 &&
+                  filtered.length % 2 === 1 &&
+                  idx === filtered.length - 1
                     ? "lg:col-span-2 lg:w-[calc(50%-0.75rem)] lg:mx-auto"
                     : ""
                 }`}
