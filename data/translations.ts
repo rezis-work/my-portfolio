@@ -339,25 +339,11 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "Launch Live App",
       categories: {
         All: "All",
-        FinTech: "FinTech",
-        Entertainment: "Entertainment",
         "Food & Discovery": "Food & Discovery",
         "Creator Platform": "Creator Platform",
         Gaming: "Gaming",
       },
       items: {
-        1: {
-          subtitle: "AI Personal Finance & Wealth Platform",
-          des: "AI-powered personal finance & wealth command center with real-time portfolio intelligence, smart budgeting, and multilingual PWA experience.",
-          longDes:
-            "Built with SvelteKit and TypeScript as an installable Progressive Web App, Financinio delivers intelligent cash-flow tracking, wealth growth visualizations, AI financial insights, and seamless English & Georgian localization.",
-        },
-        2: {
-          subtitle: "Film Discovery & Personal Cinema Diary",
-          des: "Discover movies & TV series, check legal streaming availability, curate themed collections, explore filmographies, and log every cinema visit.",
-          longDes:
-            "A rich Next.js and TypeScript platform for cinephiles combining deep film & TV discovery, streaming availability, actor filmographies, curated collections, and a private cinema visit diary.",
-        },
         3: {
           subtitle: "Georgia's Dining, Menus & Table Discovery Hub",
           des: "Discover Georgian and international restaurants across Tbilisi — interactive menus, photos, recipes, reviews, category filters, and table booking in one place.",
@@ -428,11 +414,6 @@ export const translations: Record<Locale, Dictionary> = {
           summary:
             "Live concert memories, Spotify artist sync, venue check-ins, and rare memorabilia platform connecting music fans worldwide.",
         },
-        cinebridge: {
-          role: "Creator & Full-Stack",
-          summary:
-            "Film & TV discovery platform with legal streaming lookup, actor filmographies, curated collections, and cinema visit diary.",
-        },
         getube: {
           role: "Creator & Full-Stack",
           summary:
@@ -442,11 +423,6 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Creator & Full-Stack",
           summary:
             "Bilingual culinary platform for Georgia — interactive menus, photos, recipes, 13+ venue filters, reviews, and table booking.",
-        },
-        financinio: {
-          role: "Creator & Full-Stack",
-          summary:
-            "AI-powered personal finance & wealth command center built as a fast multilingual SvelteKit PWA with real-time analytics.",
         },
         "neon-vault": {
           role: "Creator & WebGL Engineer",
@@ -694,25 +670,11 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "გახსენი ლაივ აპი",
       categories: {
         All: "ყველა",
-        FinTech: "ფინტექი",
-        Entertainment: "გართობა",
         "Food & Discovery": "რესტორნები",
         "Creator Platform": "კრეატორები",
         Gaming: "გეიმინგი",
       },
       items: {
-        1: {
-          subtitle: "AI პერსონალური ფინანსებისა და ქონების პლატფორმა",
-          des: "ხელოვნური ინტელექტით გაძლიერებული პირადი ფინანსების მართვის ცენტრი რეალურ დროში ანალიტიკით, ბიუჯეტირებით და მულტიენოვანი PWA გამოცდილებით.",
-          longDes:
-            "შექმნილი SvelteKit-ით და TypeScript-ით როგორც ინსტალირებადი PWA — მოიცავს პორტფელის ზრდის ანალიტიკას, AI ფინანსურ რეკომენდაციებს და ქართულ/ინგლისურ ლოკალიზაციას.",
-        },
-        2: {
-          subtitle: "ფილმების აღმოჩენა და კინოს პირადი დღიური",
-          des: "აღმოაჩინე ფილმები და სერიალები, შეამოწმე ლეგალური სტრიმინგი, შექმენი კოლექციები, დაათვალიერე ფილმოგრაფიები და შეინახე ყოველი კინოვიზიტი.",
-          longDes:
-            "Next.js-სა და TypeScript-ზე შექმნილი პლატფორმა კინომანებისთვის — სტრიმინგ სერვისების ძიებით, მსახიობების ფილმოგრაფიითა და კინოს დღიურით.",
-        },
         3: {
           subtitle: "საქართველოს რესტორნების, მენიუებისა და ჯავშნის ჰაბი",
           des: "იპოვე ქართული და საერთაშორისო რესტორნები თბილისში — მენიუები, ფოტოები, რეცეპტები, შეფასებები და მაგიდის დაჯავშნა ერთ სივრცეში.",
@@ -783,11 +745,6 @@ export const translations: Record<Locale, Dictionary> = {
           summary:
             "კონცერტის მოგონებების, Spotify სინქრონიზაციისა და იშვიათი მემორაბილიის მუსიკალური პლატფორმა.",
         },
-        cinebridge: {
-          role: "შემქმნელი & Full-Stack",
-          summary:
-            "ფილმების და სერიალების პლატფორმა ლეგალური სტრიმინგის ძიებით და კინოს პირადი დღიურით.",
-        },
         getube: {
           role: "შემქმნელი & Full-Stack",
           summary:
@@ -797,11 +754,6 @@ export const translations: Record<Locale, Dictionary> = {
           role: "შემქმნელი & Full-Stack",
           summary:
             "საქართველოს ბილინგვური კულინარიული პლატფორმა მენიუებით, ფილტრებით და მაგიდის დაჯავშნით.",
-        },
-        financinio: {
-          role: "შემქმნელი & Full-Stack",
-          summary:
-            "AI ფინანსების მართვის სწრაფი მულტიენოვანი SvelteKit PWA პლატფორმა რეალურ დროში ანალიტიკით.",
         },
         "neon-vault": {
           role: "შემქმნელი & WebGL ინჟინერი",
@@ -1049,25 +1001,11 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "Abrir App en Vivo",
       categories: {
         All: "Todos",
-        FinTech: "FinTech",
-        Entertainment: "Cine",
         "Food & Discovery": "Gastronomía",
         "Creator Platform": "Creadores",
         Gaming: "Gaming",
       },
       items: {
-        1: {
-          subtitle: "Plataforma IA de Finanzas Personales y Patrimonio",
-          des: "Centro de mando financiero impulsado por IA con análisis de portafolio en tiempo real, presupuestos inteligentes y experiencia PWA multilingüe.",
-          longDes:
-            "Construido con SvelteKit y TypeScript como PWA instalable, Financinio ofrece seguimiento de flujo de caja, gráficas de patrimonio, insights de IA y soporte en inglés y georgiano.",
-        },
-        2: {
-          subtitle: "Descubrimiento de Cine y Diario Personal",
-          des: "Descubre películas y series, consulta disponibilidad legal en streaming, crea colecciones, explora filmografías y registra cada visita al cine.",
-          longDes:
-            "Plataforma en Next.js y TypeScript para cinéfilos con búsqueda de streaming, filmografías completas, colecciones temáticas y un diario privado de cine.",
-        },
         3: {
           subtitle: "Guía Gastronómica, Menús y Reservas de Georgia",
           des: "Encuentra restaurantes georgianos e internacionales en Tiflis — menús interactivos, fotos, recetas, reseñas, filtros y reservas en un solo lugar.",
@@ -1138,11 +1076,6 @@ export const translations: Record<Locale, Dictionary> = {
           summary:
             "Comunidad musical para revivir conciertos, sincronizar artistas de Spotify y coleccionar memorabilia única.",
         },
-        cinebridge: {
-          role: "Creador y Full-Stack",
-          summary:
-            "Plataforma de descubrimiento de cine con disponibilidad en streaming, filmografías y diario de cine.",
-        },
         getube: {
           role: "Creador y Full-Stack",
           summary:
@@ -1152,11 +1085,6 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Creador y Full-Stack",
           summary:
             "Plataforma gastronómica bilingüe de Georgia con menús interactivos, recetas y reservas.",
-        },
-        financinio: {
-          role: "Creador y Full-Stack",
-          summary:
-            "Centro financiero personal con IA construido como PWA multilingüe ultrarrápida en SvelteKit.",
         },
         "neon-vault": {
           role: "Creador e Ingeniero WebGL",

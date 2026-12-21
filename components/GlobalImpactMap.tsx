@@ -225,7 +225,7 @@ const GlobalImpactMap: React.FC = () => {
           <div
             className="lg:col-span-8 relative overflow-hidden p-2.5 sm:p-5 flex items-center justify-center min-h-[250px] sm:min-h-[420px]"
             style={{
-              background: `radial-gradient(ellipse 65% 55% at 50% 45%, ${activeNode.accentHex}16, #070812 72%)`,
+              background: `radial-gradient(ellipse 65% 55% at 50% 45%, ${activeNode.accentHex}16, #050c09 72%)`,
             }}
           >
             <svg
@@ -241,7 +241,7 @@ const GlobalImpactMap: React.FC = () => {
                   height="6"
                   patternUnits="userSpaceOnUse"
                 >
-                  <circle cx="2" cy="2" r="1.05" fill="rgba(167, 139, 250, 0.25)" />
+                  <circle cx="2" cy="2" r="1.05" fill="rgba(52, 211, 153, 0.24)" />
                 </pattern>
 
                 <radialGradient id="origin-radar" cx="50%" cy="50%" r="50%">

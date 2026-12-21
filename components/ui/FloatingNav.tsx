@@ -1,14 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
-import { FiBookOpen, FiCommand, FiSearch, FiUser } from "react-icons/fi";
+import { FiCommand, FiSearch } from "react-icons/fi";
 import { ReziLogo } from "./ReziLogo";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useLanguage } from "@/lib/i18n";
-import { useAuth } from "@/lib/auth-context";
 
 export const FloatingNav = ({
   className,
@@ -18,17 +16,8 @@ export const FloatingNav = ({
   onOpenCommand?: () => void;
 }) => {
   const { t } = useLanguage();
-  const { user } = useAuth();
   const [active, setActive] = useState<string>("#about");
   const [scrolled, setScrolled] = useState(false);
-
-  const portalHref = !user
-    ? "/auth/login"
-    : user.role === "admin"
-    ? "/admin"
-    : user.role === "client"
-    ? "/portal/client"
-    : "/portal/student";
 
   const navLinks = [
     { name: t.nav.about, link: "#about" },
@@ -94,23 +83,7 @@ export const FloatingNav = ({
           <ReziLogo size={26} showWordmark />
         </a>
 
-        <div className="flex items-center gap-1">
-          <Link
-            href="/blog"
-            aria-label="Knowledge Blog"
-            title="Knowledge Blog"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-emerald-600 dark:text-emerald-300"
-          >
-            <FiBookOpen className="h-3.5 w-3.5" />
-          </Link>
-          <Link
-            href={portalHref}
-            aria-label="Client / Student Portal"
-            title="Portal"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300/80 dark:border-white/12 bg-slate-100/90 dark:bg-white/[0.05] text-cyan-600 dark:text-cyan-300"
-          >
-            <FiUser className="h-3.5 w-3.5" />
-          </Link>
+        <div className="flex items-center gap-1.5">
           <LanguageSwitcher layoutPrefix="mobile-lang" compact />
           <ThemeToggle />
           <button
@@ -174,26 +147,11 @@ export const FloatingNav = ({
               </a>
             );
           })}
-
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1 rounded-full px-2.5 lg:px-3 py-1.5 text-[13px] font-medium text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition-colors whitespace-nowrap"
-          >
-            <FiBookOpen className="h-3.5 w-3.5" />
-            Blog
-          </Link>
         </div>
 
         <div className="h-4 w-px bg-slate-300 dark:bg-white/10 mx-1" />
 
         <div className="flex items-center gap-1.5">
-          <Link
-            href={portalHref}
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:opacity-95 transition-opacity whitespace-nowrap"
-          >
-            <FiUser className="h-3 w-3" />
-            <span>{user ? user.name.split(" ")[0] : "Portal"}</span>
-          </Link>
           <LanguageSwitcher layoutPrefix="desktop-lang" />
           <ThemeToggle />
           <button

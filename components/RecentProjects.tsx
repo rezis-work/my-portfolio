@@ -9,8 +9,6 @@ import { FiArrowUpRight, FiExternalLink, FiInfo, FiStar, FiX } from "react-icons
 
 const CATEGORIES = [
   "All",
-  "FinTech",
-  "Entertainment",
   "Food & Discovery",
   "Creator Platform",
   "Gaming",
@@ -55,14 +53,6 @@ const RecentProjects = () => {
         </h2>
         <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-white/60">
           {t.projects.subtitlePrefix}{" "}
-          <span className="text-emerald-600 dark:text-emerald-300 font-medium">
-            Financinio
-          </span>
-          ,{" "}
-          <span className="text-amber-600 dark:text-amber-300 font-medium">
-            CineBridge
-          </span>
-          ,{" "}
           <span className="text-orange-600 dark:text-orange-300 font-medium">
             GeoRestaurants
           </span>

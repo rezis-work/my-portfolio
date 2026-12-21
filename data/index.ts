@@ -27,8 +27,6 @@ export interface PersonalProject {
   des: string;
   longDes: string;
   category:
-    | "FinTech"
-    | "Entertainment"
     | "Food & Discovery"
     | "Creator Platform"
     | "Gaming";
@@ -274,36 +272,6 @@ export const enterpriseProjects: EnterpriseProject[] = [
 
 export const projects: PersonalProject[] = [
   {
-    id: 1,
-    title: "Financinio",
-    subtitle: "AI Personal Finance & Wealth Platform",
-    des: "AI-powered personal finance & wealth command center with real-time portfolio intelligence, smart budgeting, and multilingual PWA experience.",
-    longDes:
-      "Built with SvelteKit and TypeScript as an installable Progressive Web App, Financinio delivers intelligent cash-flow tracking, wealth growth visualizations, AI financial insights, and seamless English & Georgian localization inside a fast, tactile dark interface.",
-    category: "FinTech",
-    featured: true,
-    img: "/projects/financinio.jpg",
-    stack: ["SvelteKit", "TypeScript", "Tailwind CSS", "AI Insights", "PWA"],
-    link: "https://financinio.vercel.app/",
-    accentHex: "#10B981",
-    year: "2026",
-  },
-  {
-    id: 2,
-    title: "CineBridge",
-    subtitle: "Film Discovery & Personal Cinema Diary",
-    des: "Discover movies & TV series, check legal streaming availability, curate themed collections, explore filmographies, and log every cinema visit.",
-    longDes:
-      "A rich Next.js and TypeScript platform for cinephiles. CineBridge combines deep film & TV discovery, streaming provider availability, actor filmography exploration, curated collections, and a private cinema visit diary.",
-    category: "Entertainment",
-    featured: true,
-    img: "/projects/cinebridge.jpg",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TMDB API"],
-    link: "https://cinebridge-delta.vercel.app/",
-    accentHex: "#F59E0B",
-    year: "2026",
-  },
-  {
     id: 3,
     title: "GeoRestaurants",
     subtitle: "Georgia's Dining, Menus & Table Discovery Hub",
@@ -461,23 +429,6 @@ export const mapProjectNodes: MapProjectNode[] = [
     accentHex: "#00A8E8",
   },
   {
-    id: "cinebridge",
-    title: "CineBridge",
-    role: "Creator & Full-Stack",
-    kind: "Personal",
-    location: "Lisbon · EU Edge",
-    regionTag: "Global Edge · Cinema Hub",
-    lat: 38.72,
-    lon: -9.14,
-    coordsLabel: "38.72° N · 9.14° W",
-    summary:
-      "Film & TV discovery platform with legal streaming lookup, actor filmographies, curated collections, and cinema visit diary.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    image: "/projects/cinebridge.jpg",
-    link: "https://cinebridge-delta.vercel.app/",
-    accentHex: "#F59E0B",
-  },
-  {
     id: "getube",
     title: "GeTube",
     role: "Creator & Full-Stack",
@@ -510,23 +461,6 @@ export const mapProjectNodes: MapProjectNode[] = [
     image: "/projects/georestaurants.png",
     link: "https://www.georestaurants.com/en",
     accentHex: "#D97706",
-  },
-  {
-    id: "financinio",
-    title: "Financinio",
-    role: "Creator & Full-Stack",
-    kind: "Personal",
-    location: "Singapore · Global Edge",
-    regionTag: "Global PWA · AI Wealth",
-    lat: 1.35,
-    lon: 103.82,
-    coordsLabel: "1.35° N · 103.82° E",
-    summary:
-      "AI-powered personal finance & wealth command center built as a fast multilingual SvelteKit PWA with real-time analytics.",
-    stack: ["SvelteKit", "TypeScript", "AI Insights", "PWA"],
-    image: "/projects/financinio.jpg",
-    link: "https://financinio.vercel.app/",
-    accentHex: "#10B981",
   },
   {
     id: "neon-vault",
