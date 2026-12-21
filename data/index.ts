@@ -26,7 +26,7 @@ export interface PersonalProject {
   subtitle: string;
   des: string;
   longDes: string;
-  category: "Gaming";
+  category: "AI Marketplace" | "Gaming";
   featured?: boolean;
   img: string;
   stack: string[];
@@ -269,6 +269,21 @@ export const enterpriseProjects: EnterpriseProject[] = [
 
 export const projects: PersonalProject[] = [
   {
+    id: 1,
+    title: "Viyidot.ge",
+    subtitle: "AI-Powered Tbilisi Multi-Vendor Marketplace",
+    des: "Hyper-local Tbilisi marketplace digitizing physical bazaars with 45-minute consolidated multi-stall delivery, thermal cold-chain groceries, voice/photo search, and a Qdrant AI shopping assistant.",
+    longDes:
+      "Full-stack commerce ecosystem built with SvelteKit, TypeScript, PostgreSQL, and Qdrant vector search on Fly.io. Viyidot.ge connects Tbilisi's iconic bazaars online with single-courier multi-stall checkout, thermal cooler-bag fresh food delivery, multimodal text/voice/photo search, AI shopping assistance, group buying, video reels, and dedicated seller & courier portals.",
+    category: "AI Marketplace",
+    featured: true,
+    img: "/projects/viyidot.jpg",
+    stack: ["SvelteKit", "TypeScript", "Qdrant AI", "PostgreSQL", "Fly.io"],
+    link: "https://viyidot.vercel.app/",
+    accentHex: "#FF9900",
+    year: "2026",
+  },
+  {
     id: 5,
     title: "Neon Vault",
     subtitle: "21-Game 60fps PixiJS Casino & Arcade Platform",
@@ -394,6 +409,23 @@ export const mapProjectNodes: MapProjectNode[] = [
     image: "/projects/philips.jpg",
     link: "https://www.philips.com/",
     accentHex: "#00A8E8",
+  },
+  {
+    id: "viyidot",
+    title: "Viyidot.ge",
+    role: "Creator & Full-Stack Architect",
+    kind: "Personal",
+    location: "Tbilisi, Georgia",
+    regionTag: "Origin HQ · AI Marketplace",
+    lat: 41.72,
+    lon: 44.83,
+    coordsLabel: "41.72° N · 44.83° E",
+    summary:
+      "AI-powered multi-vendor Tbilisi marketplace featuring 45-minute consolidated courier delivery, Qdrant vector search, and voice/photo shopping.",
+    stack: ["SvelteKit", "TypeScript", "Qdrant AI", "PostgreSQL"],
+    image: "/projects/viyidot.jpg",
+    link: "https://viyidot.vercel.app/",
+    accentHex: "#FF9900",
   },
   {
     id: "neon-vault",

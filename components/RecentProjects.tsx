@@ -7,7 +7,7 @@ import { useLanguage } from "@/lib/i18n";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { FiArrowUpRight, FiExternalLink, FiInfo, FiStar, FiX } from "react-icons/fi";
 
-const CATEGORIES = ["All", "Gaming"] as const;
+const CATEGORIES = ["All", "AI Marketplace", "Gaming"] as const;
 
 const RecentProjects = () => {
   const { t } = useLanguage();
@@ -48,6 +48,10 @@ const RecentProjects = () => {
         </h2>
         <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-white/60">
           {t.projects.subtitlePrefix}{" "}
+          <span className="text-amber-600 dark:text-amber-300 font-medium">
+            Viyidot.ge
+          </span>{" "}
+          &amp;{" "}
           <span className="text-emerald-600 dark:text-emerald-300 font-medium">
             Neon Vault
           </span>

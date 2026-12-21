@@ -339,9 +339,16 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "Launch Live App",
       categories: {
         All: "All",
+        "AI Marketplace": "AI Marketplace",
         Gaming: "Gaming",
       },
       items: {
+        1: {
+          subtitle: "AI-Powered Tbilisi Multi-Vendor Marketplace",
+          des: "Hyper-local Tbilisi marketplace digitizing physical bazaars with 45-minute consolidated multi-stall delivery, thermal cold-chain groceries, voice/photo search, and a Qdrant AI shopping assistant.",
+          longDes:
+            "Full-stack commerce ecosystem built with SvelteKit, TypeScript, PostgreSQL, and Qdrant vector search on Fly.io. Viyidot.ge connects Tbilisi's iconic bazaars online with single-courier multi-stall checkout, thermal cooler-bag fresh food delivery, multimodal search, AI shopping assistance, and seller/courier portals.",
+        },
         5: {
           subtitle: "21-Game 60fps PixiJS Casino & Arcade Platform",
           des: "Play 21 luxury originals, 6×5 cascading & 3×3 retro video slots, Crash, Blackjack, Roulette, and VIP tables with silky 60fps PixiJS gameplay.",
@@ -399,6 +406,11 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack Software Engineer",
           summary:
             "Live concert memories, Spotify artist sync, venue check-ins, and rare memorabilia platform connecting music fans worldwide.",
+        },
+        viyidot: {
+          role: "Creator & Full-Stack Architect",
+          summary:
+            "AI-powered multi-vendor Tbilisi marketplace featuring 45-minute consolidated courier delivery, Qdrant vector search, and voice/photo shopping.",
         },
         "neon-vault": {
           role: "Creator & WebGL Engineer",
@@ -646,9 +658,16 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "გახსენი ლაივ აპი",
       categories: {
         All: "ყველა",
+        "AI Marketplace": "AI მარკეტპლეისი",
         Gaming: "გეიმინგი",
       },
       items: {
+        1: {
+          subtitle: "თბილისის AI მულტი-ვენდორ ონლაინ მარკეტპლეისი",
+          des: "თბილისის ბაზრობების გაციფრულებული მარკეტპლეისი 45-წუთიანი გაერთიანებული მიტანით, თერმო მაცივარ-ჩანთებით, ხმოვანი/ფოტო ძიებით და Qdrant AI შოპინგ-ასისტენტით.",
+          longDes:
+            "SvelteKit, TypeScript, PostgreSQL და Qdrant ვექტორულ ძიებაზე აწყობილი Full-Stack კომერციული ეკოსისტემა Fly.io-ზე — 1 კურიერით მრავალი დახლიდან შეკვეთით, სურსათის თერმო მიტანით, AI ასისტენტით და გამყიდველის/კურიერის პორტალებით.",
+        },
         5: {
           subtitle: "21 თამაშიანი 60fps PixiJS კაზინო და არკადის პლატფორმა",
           des: "21 ორიგინალი თამაში, კასკადური და რეტრო სლოტები, Crash, Blackjack, Roulette და VIP მაგიდები 60fps PixiJS გრაფიკით.",
@@ -706,6 +725,11 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack Software Engineer",
           summary:
             "კონცერტის მოგონებების, Spotify სინქრონიზაციისა და იშვიათი მემორაბილიის მუსიკალური პლატფორმა.",
+        },
+        viyidot: {
+          role: "შემქმნელი & Full-Stack არქიტექტორი",
+          summary:
+            "თბილისის AI მულტი-ვენდორ მარკეტპლეისი 45-წუთიანი გაერთიანებული მიტანით, Qdrant ძიებით და ხმოვანი/ფოტო შოპინგით.",
         },
         "neon-vault": {
           role: "შემქმნელი & WebGL ინჟინერი",
@@ -953,9 +977,16 @@ export const translations: Record<Locale, Dictionary> = {
       launchLive: "Abrir App en Vivo",
       categories: {
         All: "Todos",
+        "AI Marketplace": "Marketplace IA",
         Gaming: "Gaming",
       },
       items: {
+        1: {
+          subtitle: "Marketplace Multivendedor con IA en Tiflis",
+          des: "Marketplace hiperlocal de Tiflis que digitaliza los mercados físicos con entregas consolidadas en 45 minutos, cadena de frío térmica, búsqueda por voz/foto y asistente IA con Qdrant.",
+          longDes:
+            "Ecosistema full-stack construido con SvelteKit, TypeScript, PostgreSQL y búsqueda vectorial Qdrant en Fly.io. Conecta múltiples puestos en un solo envío, entrega refrigerada, búsqueda multimodal, asistente IA y portales para vendedores y repartidores.",
+        },
         5: {
           subtitle: "Plataforma Arcade y Casino de 21 Juegos a 60fps en PixiJS",
           des: "Juega 21 originales de lujo, slots en cascada 6×5 y retro 3×3, Crash, Blackjack, Ruleta y mesas VIP a 60fps fluidos con PixiJS.",
@@ -1013,6 +1044,11 @@ export const translations: Record<Locale, Dictionary> = {
           role: "Full-Stack Software Engineer",
           summary:
             "Comunidad musical para revivir conciertos, sincronizar artistas de Spotify y coleccionar memorabilia única.",
+        },
+        viyidot: {
+          role: "Creador y Arquitecto Full-Stack",
+          summary:
+            "Marketplace multivendedor con IA en Tiflis con entregas en 45 min, búsqueda vectorial Qdrant y compras por voz y foto.",
         },
         "neon-vault": {
           role: "Creador e Ingeniero WebGL",
